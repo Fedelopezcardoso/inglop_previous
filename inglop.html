@@ -1,0 +1,1431 @@
+<html lang="es-AR" class="js"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Inglop — Control térmico trazable | BORRADOR NO PUBLICADO — REVISIÓN HUMANA REQUERIDA</title>
+<meta name="description" content="Borrador de rediseño web de Inglop: monitoreo SCADA MOD1TEC para hemocentros, reparación de equipamiento médico y certificaciones eléctricas DCI. Documento no publicado.">
+<style>
+  :root{
+    --bg:#050a14;--bg-2:#070f1c;--surface:rgba(15,27,46,.62);--line:rgba(255,255,255,.09);
+    --line-strong:rgba(255,255,255,.17);--text:#eef5ff;--muted:#93a4bc;--faint:#6d8099;
+    --cyan:#35d6f5;--blue:#2f7cff;--green:#35d07f;--violet:#a47cff;--amber:#f2c14e;--red:#ff6b6b;
+    --sans:"Avenir Next","Century Gothic","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+    --grad:linear-gradient(92deg,#63e8ff 0%,#3d8bff 52%,#8ea6ff 100%);
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  ::-webkit-scrollbar{width:12px;height:12px}
+  ::-webkit-scrollbar-track{background:#050a14}
+  ::-webkit-scrollbar-thumb{background:#24374f;border-radius:8px;border:3px solid #050a14}
+  [hidden]{display:none !important}
+  html{scroll-behavior:smooth;scroll-padding-top:122px;-webkit-text-size-adjust:100%;color-scheme:dark;overflow-x:hidden}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(820px 480px at 88% 4%,rgba(53,214,245,.14),transparent 62%),radial-gradient(720px 560px at 2% 28%,rgba(47,124,255,.13),transparent 64%),radial-gradient(900px 600px at 60% 96%,rgba(13,110,140,.12),transparent 65%),var(--bg)}
+  h1,h2,h3{line-height:1.08;letter-spacing:-.025em;margin:0 0 .5em;color:#fff}
+  p{margin:0 0 1em}
+  ul,ol{margin:0;padding:0}
+  a{color:var(--cyan);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{width:min(1160px,92vw);margin:0 auto}
+  .grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .skip{position:absolute;left:-9999px;top:0;background:#fff;color:#08111f;padding:.6rem 1rem;z-index:300;border-radius:0 0 8px 0}
+  .skip:focus{left:0}
+  :focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:4px}
+
+  .topbar{position:fixed;top:0;left:0;right:0;z-index:100}
+  .draft-banner{background:repeating-linear-gradient(45deg,#f2c14e 0 14px,#ffd76b 14px 28px);color:#141008;border-bottom:1px solid #0a0a0a;font-size:.7rem;font-weight:900;letter-spacing:.1em;text-transform:uppercase;display:flex;align-items:center;justify-content:center;gap:.55rem;padding:.45rem .8rem;text-align:center;line-height:1.25}
+  .draft-banner .pulse{width:7px;height:7px;border-radius:50%;background:#141008;flex:none;animation:pulse 1.8s ease-in-out infinite}
+  @keyframes pulse{0%,100%{opacity:.35}50%{opacity:1}}
+  .nav{background:rgba(5,10,20,.82);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+  .nav-inner{position:relative;display:flex;align-items:center;justify-content:space-between;gap:1rem;height:62px}
+  .brand{display:inline-flex;align-items:center;gap:.6rem;font-weight:800;letter-spacing:.13em;font-size:.98rem;color:#fff;text-decoration:none}
+  .brand:hover{text-decoration:none}
+  .brand svg{width:26px;height:26px;flex:none}
+  .nav-links{display:flex;align-items:center;gap:1.35rem;list-style:none}
+  .nav-links a{color:#b8c8db;font-size:.84rem;font-weight:600;text-decoration:none;letter-spacing:.01em}
+  .nav-links a:hover{color:#fff;text-decoration:none}
+  .nav-cta{display:flex;align-items:center;gap:.6rem}
+  .menu-btn{display:none;background:transparent;border:1px solid var(--line-strong);color:#dbe7f5;border-radius:8px;padding:.5rem .75rem;font-family:inherit;font-size:.78rem;font-weight:700;min-height:44px;cursor:pointer}
+
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;border:1px solid transparent;border-radius:10px;padding:.82rem 1.15rem;font-weight:700;font-size:.9rem;line-height:1.2;letter-spacing:.01em;font-family:inherit;cursor:pointer;text-decoration:none;white-space:nowrap;transition:transform .18s ease,background .18s ease,border-color .18s ease,box-shadow .18s ease}
+  .btn:hover{text-decoration:none;transform:translateY(-1px)}
+  .btn-primary{background:linear-gradient(135deg,#2f7cff,#4f9dff);color:#fff;box-shadow:0 8px 26px rgba(47,124,255,.28)}
+  .btn-primary:hover{box-shadow:0 10px 32px rgba(47,124,255,.4)}
+  .btn-ghost{background:rgba(255,255,255,.02);border-color:var(--line-strong);color:#e8f2ff}
+  .btn-ghost:hover{border-color:rgba(53,214,245,.55);color:#fff}
+  .btn-sm{padding:.62rem .9rem;font-size:.8rem;min-height:44px}
+  .btn-wa{background:#123a2a;border-color:rgba(53,208,127,.45);color:#a9f0c9}
+  .btn-wa:hover{background:#174b36;border-color:rgba(53,208,127,.7)}
+  .btn-block{width:100%}
+
+  .eyebrow{display:flex;align-items:center;gap:.65rem;margin:0 0 .9rem;font-family:var(--mono);font-size:.68rem;font-weight:700;letter-spacing:.17em;text-transform:uppercase;color:var(--cyan)}
+  .eyebrow::before{content:"";width:26px;height:1px;background:linear-gradient(90deg,var(--cyan),transparent);flex:none}
+  .section{padding:88px 0;position:relative}
+  .section-head{max-width:780px;margin-bottom:2.4rem}
+  .section-head h2{font-size:clamp(1.85rem,3.6vw,2.75rem);font-weight:800}
+  .section-head p{color:var(--muted);font-size:1rem;margin:0;max-width:70ch}
+  .section--alt{background:linear-gradient(180deg,rgba(10,22,40,.55),rgba(5,10,20,0));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .micro{font-family:var(--mono);font-size:.66rem;letter-spacing:.06em;color:var(--faint);margin:0}
+  .tag{display:inline-flex;align-items:center;gap:.35rem;border:1px solid var(--line);background:rgba(255,255,255,.03);color:#a9bdd4;border-radius:6px;padding:.3rem .5rem;font-family:var(--mono);font-size:.62rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;line-height:1.3}
+  .tag.amber{border-color:rgba(242,193,78,.4);color:var(--amber);background:rgba(242,193,78,.08)}
+  .tag.green{border-color:rgba(53,208,127,.4);color:var(--green);background:rgba(53,208,127,.08)}
+
+  .hero{padding:152px 0 46px;position:relative;overflow:hidden}
+  .hero-grid{display:grid;grid-template-columns:1.16fr .84fr;gap:46px;align-items:center}
+  .hero h1{font-size:clamp(2.3rem,4.6vw,3.55rem);font-weight:800;letter-spacing:-.035em;margin-bottom:.34em}
+  .lede{font-size:1.05rem;color:#b4c4d7;max-width:60ch;margin-bottom:1.5rem}
+  .cta-row{display:flex;flex-wrap:wrap;gap:.75rem;margin-bottom:1rem}
+  .hero-note{font-family:var(--mono);font-size:.64rem;letter-spacing:.04em;color:var(--faint);margin:0}
+  .sys-card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:1.2rem 1.2rem 1.05rem;box-shadow:0 24px 70px rgba(0,0,0,.35);position:relative;overflow:hidden}
+  .sys-card::before{content:"";position:absolute;inset:-1px;border-radius:20px;pointer-events:none;background:radial-gradient(420px 160px at 80% 0%,rgba(53,214,245,.14),transparent 70%)}
+  .sys-head{display:flex;align-items:center;gap:.55rem;font-size:.8rem;font-weight:700;padding-bottom:.75rem;border-bottom:1px solid var(--line);position:relative}
+  .sys-head .dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 3px rgba(53,208,127,.15)}
+  .sys-head .tag{margin-left:auto}
+  .sys-chain{list-style:none;position:relative;padding:.35rem 0 .2rem;margin:0}
+  .sys-chain li{display:flex;align-items:center;gap:.8rem;padding:.7rem 0;border-bottom:1px solid rgba(255,255,255,.06);position:relative}
+  .sys-chain li:last-child{border-bottom:0}
+  .sys-chain .num{font-family:var(--mono);font-size:.64rem;letter-spacing:.1em;color:var(--cyan);width:20px;flex:none}
+  .sys-chain strong{display:block;font-size:.86rem;font-weight:700}
+  .sys-chain small{display:block;color:var(--muted);font-size:.72rem;line-height:1.35}
+  .sys-chain .chip{margin-left:auto;flex:none;align-self:center;font-style:normal;font-family:var(--mono);font-size:.58rem;letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--line);border-radius:5px;padding:.18rem .42rem;color:#a9bdd4;white-space:nowrap}
+  .sys-chain .chip.green{color:var(--green);border-color:rgba(53,208,127,.4)}
+  .sys-foot{display:flex;flex-wrap:wrap;gap:.35rem .85rem;padding-top:.75rem;border-top:1px solid var(--line);font-family:var(--mono);font-size:.62rem;letter-spacing:.04em;color:var(--faint)}
+  .sys-foot b{color:#c7d8ea;font-weight:600}
+
+  .facts{padding:0 0 30px}
+  .facts-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:.85rem}
+  .fact{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:1.05rem 1.1rem;position:relative;overflow:hidden;transition:border-color .2s ease,transform .2s ease}
+  .fact:hover{border-color:var(--line-strong);transform:translateY(-2px)}
+  .fact-label{font-family:var(--mono);font-size:.6rem;letter-spacing:.13em;text-transform:uppercase;color:var(--cyan);margin:0 0 .55rem}
+  .fact-value{font-size:1.12rem;font-weight:800;letter-spacing:-.02em;margin:0 0 .25rem;color:#fff}
+  .fact-desc{font-size:.78rem;color:#b9c9da;margin:0 0 .45rem;line-height:1.45}
+  .fact-meta{font-size:.68rem;color:var(--faint);margin:0;line-height:1.4}
+
+  .clients-strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:rgba(7,15,28,.55);padding:22px 0}
+  .clients-inner{display:flex;align-items:center;gap:1.6rem;flex-wrap:wrap}
+  .clients-label{font-family:var(--mono);font-size:.62rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin:0}
+  .client-words{display:flex;align-items:center;gap:2rem;flex-wrap:wrap;list-style:none;margin:0;padding:0}
+  .client-words li{font-weight:800;letter-spacing:.15em;font-size:1rem;color:#d3deec;opacity:.82}
+  .clients-note{margin:0 0 0 auto;font-family:var(--mono);font-size:.58rem;line-height:1.5;color:var(--faint);max-width:36ch;text-align:right}
+
+  .solutions{margin-top:1rem;border-top:1px solid var(--line)}
+  .sol-row{display:grid;grid-template-columns:96px 1fr 230px;gap:1.8rem;padding:2rem 0;border-bottom:1px solid var(--line);align-items:start;transition:background .2s ease}
+  .sol-row:hover{background:rgba(255,255,255,.018)}
+  .sol-num{font-family:var(--mono);font-size:1.05rem;font-weight:700;letter-spacing:.08em;color:var(--cyan);padding-top:.2rem}
+  .sol-main h3{font-size:clamp(1.3rem,2.2vw,1.7rem);margin-bottom:.35em}
+  .sol-main p{color:#b4c4d6;font-size:.92rem;margin:0 0 .8rem;max-width:64ch}
+  .sol-tags{display:flex;flex-wrap:wrap;gap:.4rem}
+  .sol-side{padding-top:.25rem}
+  .sol-side p{font-size:.76rem;color:var(--muted);margin:0 0 .7rem;line-height:1.5}
+  .sol-side a{font-size:.78rem;font-weight:700;color:var(--cyan);text-decoration:none;display:inline-flex;gap:.35rem;align-items:center}
+  .sol-side a:hover{text-decoration:underline}
+  .pending-note{display:inline-block;margin-top:.65rem;border:1px dashed rgba(242,193,78,.45);color:var(--amber);font-family:var(--mono);font-size:.6rem;letter-spacing:.04em;padding:.28rem .5rem;border-radius:6px}
+
+  .sim-shell{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:1.2rem 1.25rem 1.1rem;box-shadow:0 24px 70px rgba(0,0,0,.3)}
+  .sim-top{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;justify-content:space-between;margin-bottom:1rem}
+  .tabs{display:flex;flex-wrap:wrap;gap:.45rem}
+  .tab{border:1px solid var(--line);background:rgba(255,255,255,.025);color:#b9c9dc;border-radius:999px;padding:.6rem .95rem;font-family:inherit;font-size:.78rem;font-weight:700;cursor:pointer;min-height:42px;transition:background .18s ease,border-color .18s ease,color .18s ease}
+  .tab:hover{border-color:var(--line-strong);color:#fff}
+  .tab[aria-selected="true"]{background:rgba(53,214,245,.12);border-color:rgba(53,214,245,.55);color:#eafcff;box-shadow:0 0 0 1px rgba(53,214,245,.12)}
+  .sim-label{display:flex;flex-wrap:wrap;gap:.5rem .8rem;align-items:center;margin:0 0 1rem}
+  .sim-label .tag{text-transform:none;letter-spacing:.02em;font-size:.64rem;padding:.3rem .55rem}
+  .sim-label span:last-child{font-size:.74rem;color:var(--muted)}
+  .sim-panel{--tone:#35d07f;--tone-bg:rgba(53,208,127,.11);--tone-line:rgba(53,208,127,.4);display:grid;grid-template-columns:repeat(3,1fr);gap:2.1rem;padding:1.5rem 1.35rem 1.3rem;border:1px solid var(--line);border-radius:14px;background:rgba(5,11,22,.55)}
+  .sim-panel.tone-violet{--tone:#a47cff;--tone-bg:rgba(164,124,255,.13);--tone-line:rgba(164,124,255,.45)}
+  .sim-panel.tone-amber{--tone:#f2c14e;--tone-bg:rgba(242,193,78,.11);--tone-line:rgba(242,193,78,.42)}
+  .sim-panel.tone-red{--tone:#ff6b6b;--tone-bg:rgba(255,107,107,.11);--tone-line:rgba(255,107,107,.42)}
+  .sim-col{position:relative}
+  .sim-col:not(:last-child)::after{content:"";position:absolute;right:-1.35rem;top:2.35rem;width:7px;height:7px;border-top:1px solid rgba(53,214,245,.55);border-right:1px solid rgba(53,214,245,.55);transform:rotate(45deg)}
+  .col-head{display:flex;gap:.55rem;align-items:baseline;font-family:var(--mono);font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding-bottom:.7rem;border-bottom:1px dashed var(--line);margin-bottom:1rem}
+  .col-head b{color:var(--cyan);font-weight:700}
+  .sim-equip{font-size:.98rem;font-weight:700;margin:0 0 .15rem;color:#fff}
+  .sim-type{font-family:var(--mono);font-size:.64rem;color:var(--faint);letter-spacing:.05em;margin:0 0 .85rem}
+  .sim-reading{display:inline-block;font-size:clamp(1.9rem,3vw,2.5rem);font-weight:800;letter-spacing:-.035em;font-variant-numeric:tabular-nums;line-height:1.1;padding:.35rem .65rem;margin-bottom:.55rem;background:var(--tone-bg);border:1px solid var(--tone-line);border-radius:10px;color:var(--tone)}
+  .badge{display:inline-flex;align-items:center;gap:.4rem;font-family:var(--mono);font-size:.62rem;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--tone);background:var(--tone-bg);border:1px solid var(--tone-line);border-radius:999px;padding:.28rem .58rem}
+  .badge::before{content:"";width:5px;height:5px;border-radius:50%;background:currentColor}
+  .sim-small{font-size:.72rem;color:var(--muted);margin:.55rem 0 0;line-height:1.45}
+  .sim-list{list-style:none;margin:0;padding:0}
+  .sim-list li{position:relative;padding-left:.95rem;font-size:.82rem;line-height:1.5;color:#c2d2e4;margin-bottom:.55rem}
+  .sim-list li::before{content:"";position:absolute;left:0;top:.62em;width:5px;height:5px;border-radius:50%;background:var(--tone)}
+  .sim-list li:last-child{margin-bottom:0}
+  .signal-badge{font-size:1.05rem;font-weight:800;letter-spacing:-.01em;color:var(--tone);margin:0 0 .65rem;display:block}
+  .signal-rows{margin:0}
+  .signal-rows div{display:flex;justify-content:space-between;gap:1rem;border-bottom:1px solid rgba(255,255,255,.07);padding:.42rem 0;font-size:.78rem}
+  .signal-rows div:last-child{border-bottom:0}
+  .signal-rows dt{color:var(--muted);margin:0}
+  .signal-rows dd{margin:0;font-weight:700;color:#e7f1fc;text-align:right}
+  .sim-timer{display:flex;align-items:center;gap:.55rem;font-family:var(--mono);font-size:.6rem;color:var(--faint);margin:0 0 .8rem}
+  .sim-timer .track{flex:1;height:4px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden}
+  .sim-timer .track i{display:block;height:100%;width:100%;background:linear-gradient(90deg,transparent,var(--tone));border-radius:99px}
+  .sim-foot{font-size:.68rem;color:var(--faint);margin:.9rem 0 0;line-height:1.5}
+
+  .svc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:.85rem}
+  .svc-card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:1.15rem 1.1rem;display:flex;flex-direction:column;gap:.6rem}
+  .svc-card .svc-tag{font-family:var(--mono);font-size:.56rem;letter-spacing:.1em;text-transform:uppercase;color:var(--cyan)}
+  .svc-card h3{font-size:1rem;margin:0;font-weight:700;line-height:1.25}
+  .svc-card p{font-size:.78rem;color:#aebfd2;margin:0;line-height:1.55}
+
+  .aud-shell{margin-top:1.2rem}
+  .aud-panel{padding-top:1.3rem}
+  .aud-lead{font-size:.9rem;color:#b6c6d8;max-width:78ch;margin:0 0 1.2rem}
+  .aud-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:.85rem}
+  .aud-card{background:rgba(255,255,255,.022);border:1px solid var(--line);border-radius:12px;padding:1.05rem 1.1rem}
+  .aud-card h3{font-size:.98rem;margin-bottom:.35em;font-weight:700}
+  .aud-card p{font-size:.8rem;color:#aebfd2;margin:0;line-height:1.55}
+  .aud-card .aud-kicker{font-family:var(--mono);font-size:.58rem;letter-spacing:.1em;text-transform:uppercase;color:var(--cyan);display:block;margin-bottom:.45rem}
+
+  .arch-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:2.4rem;align-items:center}
+  .acc-item{border:1px solid var(--line);border-radius:14px;margin-bottom:.65rem;background:rgba(255,255,255,.018);overflow:hidden;transition:border-color .2s ease,background .2s ease}
+  .acc-item.is-active{border-color:rgba(53,214,245,.5);background:rgba(53,214,245,.055)}
+  .acc-btn{width:100%;display:flex;align-items:center;gap:.85rem;background:transparent;border:0;color:#eaf3ff;text-align:left;padding:1rem 1.05rem;font-family:inherit;font-size:1rem;font-weight:700;cursor:pointer;min-height:52px}
+  .acc-btn:hover{color:#fff}
+  .acc-num{font-family:var(--mono);font-size:.64rem;letter-spacing:.1em;color:var(--cyan);flex:none}
+  .acc-btn .plus{margin-left:auto;color:var(--muted);font-family:var(--mono);font-size:1rem;line-height:1;transition:transform .2s ease}
+  .acc-item.is-active .acc-btn .plus{transform:rotate(45deg);color:var(--cyan)}
+  .acc-panel{padding:0 1.05rem 1.05rem 3.35rem}
+  .acc-panel p{font-size:.82rem;color:#b3c4d7;margin:0 0 .5rem;line-height:1.55}
+  .acc-panel ul{list-style:none;margin:.2rem 0 0;padding:0}
+  .acc-panel li{position:relative;padding-left:.85rem;font-size:.78rem;color:#a9bbcf;margin-bottom:.35rem;line-height:1.5}
+  .acc-panel li::before{content:"";position:absolute;left:0;top:.65em;width:4px;height:4px;border-radius:50%;background:var(--cyan)}
+  .arch-diagram{position:relative;background:radial-gradient(420px 320px at 50% 45%,rgba(53,214,245,.08),transparent 70%);border:1px solid var(--line);border-radius:20px;padding:1rem}
+  .arch-diagram svg{display:block;width:100%;height:auto}
+  .iso-layer{cursor:pointer;opacity:.42;transition:opacity .3s ease,filter .3s ease}
+  .iso-layer:hover{opacity:.75}
+  .iso-layer.is-active{opacity:1;filter:drop-shadow(0 0 16px rgba(53,214,245,.22))}
+  .iso-layer .face-top{fill:rgba(20,38,64,.92);stroke:rgba(255,255,255,.12);stroke-width:1.2}
+  .iso-layer .face-side{fill:rgba(9,19,35,.95);stroke:rgba(255,255,255,.07);stroke-width:1}
+  .iso-layer.is-active .face-top{stroke:rgba(53,214,245,.8)}
+  .iso-layer.is-active .face-side{stroke:rgba(53,214,245,.35)}
+  .iso-layer .iso-num{font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;fill:#88a3bf}
+  .iso-layer .iso-name{font-family:var(--sans);font-size:16px;font-weight:800;fill:#eaf4ff;letter-spacing:-.01em}
+  .iso-layer .iso-sub{font-family:var(--mono);font-size:8.5px;letter-spacing:.04em;fill:#8497ae}
+  .iso-layer.is-active .iso-num{fill:var(--cyan)}
+  .iso-layer.is-active .iso-name{fill:#fff}
+  .iso-layer:focus-visible{outline:none}
+  .iso-layer:focus-visible .face-top{stroke:#f2c14e;stroke-width:2}
+  .diagram-cap{font-family:var(--mono);font-size:.58rem;letter-spacing:.06em;color:var(--faint);margin:.35rem 0 0;text-align:center}
+
+  .example-panel{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:1.2rem 1.25rem}
+  .example-head{display:flex;flex-wrap:wrap;gap:.6rem 1rem;align-items:center;justify-content:space-between;padding-bottom:.9rem;border-bottom:1px dashed var(--line);margin-bottom:1rem}
+  .example-head h3{font-size:1rem;margin:0}
+  .example-stamp{display:inline-flex;align-items:center;border:1px dashed rgba(242,193,78,.6);background:rgba(242,193,78,.07);color:var(--amber);font-family:var(--mono);font-size:.58rem;font-weight:700;letter-spacing:.06em;padding:.3rem .55rem;border-radius:6px;line-height:1.35}
+  .bars{display:grid;gap:.85rem}
+  .bar-row{display:grid;grid-template-columns:minmax(190px,1.1fr) 2fr minmax(90px,.6fr);gap:1rem;align-items:center}
+  .bar-label{font-size:.8rem;font-weight:600;color:#d5e2f1;line-height:1.35}
+  .bar-label small{display:block;font-weight:400;font-size:.68rem;color:var(--faint)}
+  .bar-track{height:8px;border-radius:99px;background:rgba(255,255,255,.06);overflow:hidden;position:relative}
+  .bar-fill{display:block;height:100%;width:var(--w,0%);border-radius:99px;background:linear-gradient(90deg,rgba(255,255,255,.05),var(--c))}
+  .bar-fill.c-blue{--c:#4f9dff}
+  .bar-fill.c-amber{--c:var(--amber)}
+  .bar-fill.c-red{--c:var(--red)}
+  .bar-na{font-family:var(--mono);font-size:.6rem;color:var(--faint)}
+  .bar-value{font-family:var(--mono);font-size:.72rem;color:#dbe7f5;text-align:right;white-space:nowrap}
+  .example-foot{font-size:.66rem;color:var(--faint);margin:.9rem 0 0}
+
+  .testimonials{display:grid;grid-template-columns:repeat(3,1fr);gap:.9rem}
+  .tcard{border:1px dashed rgba(255,255,255,.18);border-radius:16px;padding:1.2rem;background:rgba(255,255,255,.012);min-height:190px;display:flex;flex-direction:column;justify-content:space-between}
+  .tcard .q{font-family:Georgia,"Times New Roman",serif;font-size:2.2rem;line-height:1;color:rgba(255,255,255,.16);margin:0 0 .35rem}
+  .tcard .tplaceholder{font-size:.82rem;color:#aebfd2;line-height:1.55;margin:0}
+  .tcard .tfoot{font-family:var(--mono);font-size:.58rem;letter-spacing:.04em;color:var(--faint);margin:.9rem 0 0;line-height:1.5}
+
+  .faq-list{max-width:840px}
+  details{border-bottom:1px solid var(--line);padding:0}
+  summary{cursor:pointer;list-style:none;display:flex;align-items:flex-start;justify-content:space-between;gap:1.2rem;padding:1.1rem 0;font-size:.95rem;font-weight:700;color:#e9f2fd;min-height:52px}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";font-family:var(--mono);font-size:1.05rem;color:var(--cyan);line-height:1;flex:none;margin-top:.15rem}
+  details[open] summary::after{content:"–"}
+  details p{margin:0 0 1.05rem;font-size:.84rem;color:#aebfd2;max-width:74ch;line-height:1.6}
+  details p strong{color:#dbe7f5}
+
+  .conv-grid{display:grid;grid-template-columns:1fr 1fr;gap:2.6rem;align-items:start}
+  .diag-steps{list-style:none;counter-reset:ds;margin:1.2rem 0 1.6rem;padding:0}
+  .diag-steps li{counter-increment:ds;position:relative;padding:.5rem 0 .5rem 2.5rem;font-size:.86rem;color:#c0d0e2;border-bottom:1px solid rgba(255,255,255,.07)}
+  .diag-steps li::before{content:counter(ds,decimal-leading-zero);position:absolute;left:0;top:.5rem;font-family:var(--mono);font-size:.66rem;font-weight:700;color:var(--cyan)}
+  .contact-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:1.2rem 1.25rem;display:flex;flex-direction:column;gap:.55rem;max-width:460px}
+  .contact-card h3{font-size:.95rem;margin:0 0 .2rem}
+  .contact-card a{font-size:.86rem;font-weight:600;color:#dbe7f5;display:inline-flex;align-items:center;gap:.5rem;min-height:44px}
+  .contact-card a:hover{color:var(--cyan);text-decoration:none}
+  .contact-card .btn{margin-top:.45rem;color:#b9f1d2}
+  .form-card{background:linear-gradient(180deg,rgba(20,34,56,.78),rgba(10,21,38,.78));border:1px solid var(--line);border-radius:18px;padding:1.25rem 1.3rem 1.3rem;box-shadow:0 24px 70px rgba(0,0,0,.35)}
+  .form-flag{border:1px dashed rgba(242,193,78,.6);background:rgba(242,193,78,.07);color:var(--amber);font-family:var(--mono);font-size:.6rem;font-weight:700;letter-spacing:.04em;line-height:1.45;padding:.5rem .65rem;border-radius:8px;margin-bottom:1rem;text-transform:uppercase}
+  .form-card h3{font-size:1.02rem;margin-bottom:.9rem}
+  .field{margin-bottom:.75rem}
+  .field label{display:block;font-size:.72rem;font-weight:700;color:#b9c9dc;margin-bottom:.28rem;letter-spacing:.02em}
+  .field input,.field select,.field textarea{width:100%;background:rgba(5,11,22,.7);border:1px solid var(--line);border-radius:9px;padding:.65rem .7rem;color:#e8f2ff;font-family:inherit;font-size:.84rem;min-height:44px}
+  .field textarea{min-height:78px;resize:vertical}
+  .field input:focus,.field select:focus,.field textarea:focus{border-color:rgba(53,214,245,.6);outline:none;box-shadow:0 0 0 3px rgba(53,214,245,.1)}
+  .field input::placeholder,.field textarea::placeholder{color:#5f728a}
+  .field select option{background:#0a1627;color:#e8f2ff}
+  .field-row{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
+  .consent{display:flex;gap:.5rem;align-items:flex-start;font-size:.68rem;color:var(--faint);line-height:1.45;margin:.35rem 0 .9rem}
+  .consent input{margin-top:.28rem;flex:none}
+  .form-note{font-size:.62rem;color:var(--faint);line-height:1.45;margin:0 0 .7rem}
+  .form-msg{background:rgba(242,193,78,.08);border:1px solid rgba(242,193,78,.45);color:var(--amber);font-family:var(--mono);font-size:.68rem;line-height:1.5;padding:.6rem .7rem;border-radius:8px;margin:.8rem 0 0}
+
+  .site-footer{border-top:1px solid var(--line);background:rgba(4,8,16,.7);padding:54px 0 22px;margin-top:8px}
+  .footer-grid{display:grid;grid-template-columns:1.45fr 1fr 1fr 1.15fr;gap:2rem}
+  .site-footer h3{font-size:.68rem;font-family:var(--mono);letter-spacing:.13em;text-transform:uppercase;color:#8fa4bc;margin:0 0 .9rem;font-weight:700}
+  .site-footer p{font-size:.78rem;color:#93a6bc;margin:0 0 .5rem;line-height:1.55}
+  .site-footer ul{list-style:none;margin:0;padding:0}
+  .site-footer li{margin:0 0 .45rem}
+  .site-footer li a{color:#c7d7e8;font-size:.8rem;text-decoration:none}
+  .site-footer li a:hover{color:#fff;text-decoration:underline}
+  .footer-brand .brand{margin-bottom:.7rem}
+  .footer-draft{border:1px dashed rgba(242,193,78,.5);color:var(--amber);font-family:var(--mono);font-size:.58rem;letter-spacing:.04em;line-height:1.5;padding:.45rem .55rem;border-radius:6px;display:inline-block;margin-top:.65rem}
+  .footer-bottom{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:2.4rem;padding-top:1.1rem;font-family:var(--mono);font-size:.58rem;letter-spacing:.04em;color:var(--faint)}
+
+  /* (sin animación de aparición: el contenido es visible desde la primera pintura) */
+
+  @media (max-width:980px){
+    .hero-grid{grid-template-columns:1fr;gap:34px}
+    .sys-card{max-width:560px}
+    .facts-grid{grid-template-columns:1fr 1fr}
+    .arch-grid{grid-template-columns:1fr;gap:1.8rem}
+    .arch-diagram{max-width:620px;margin:0 auto}
+    .conv-grid{grid-template-columns:1fr;gap:1.8rem}
+    .footer-grid{grid-template-columns:1fr 1fr;gap:1.6rem}
+    .testimonials{grid-template-columns:1fr}
+    .sol-row{grid-template-columns:70px 1fr;gap:1.2rem}
+    .sol-side{grid-column:2}
+  }
+  @media (max-width:900px){
+    .nav-links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:flex-start;gap:0;background:#07101f;border-bottom:1px solid var(--line);padding:.5rem 1rem 1rem;box-shadow:0 24px 50px rgba(0,0,0,.45)}
+    .nav-links.is-open{display:flex}
+    .nav-links li{width:100%}
+    .nav-links a{display:block;padding:.85rem .2rem;width:100%;border-bottom:1px solid rgba(255,255,255,.06);font-size:.9rem}
+    .menu-btn{display:inline-flex;align-items:center}
+    .sim-panel{grid-template-columns:1fr;gap:1.4rem}
+    .sim-col:not(:last-child)::after{display:none}
+  }
+  @media (max-width:720px){
+    html{scroll-padding-top:136px}
+    .section{padding:62px 0}
+    .hero{padding:138px 0 34px}
+    .draft-banner{font-size:.58rem;letter-spacing:.06em;padding:.5rem .6rem}
+    .nav-inner{height:58px}
+    .brand{font-size:.86rem}
+    .nav-cta .btn-sm{padding:.55rem .7rem;font-size:.72rem}
+    .facts-grid{grid-template-columns:1fr}
+    .sol-row{grid-template-columns:1fr;gap:.6rem;padding:1.5rem 0}
+    .sol-num{font-size:.9rem}
+    .sol-side{grid-column:1}
+    .clients-note{margin:0;text-align:left;max-width:none}
+    .sim-shell{padding:1rem .85rem}
+    .sim-panel{padding:1.1rem .95rem}
+    .aud-grid{grid-template-columns:1fr}
+    .svc-grid{grid-template-columns:1fr 1fr}
+    .bar-row{grid-template-columns:1fr;gap:.35rem}
+    .bar-value{text-align:left}
+    .field-row{grid-template-columns:1fr}
+    .footer-grid{grid-template-columns:1fr}
+    .testimonials{gap:.7rem}
+    .tcard{min-height:160px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important}
+  }
+  /* ---------- FX: luz celeste, cursor, tilt 3D, partículas ---------- */
+  .cursor-glow{
+    position:fixed;left:0;top:0;width:640px;height:640px;margin:-320px 0 0 -320px;border-radius:50%;
+    pointer-events:none;z-index:4;opacity:0;transition:opacity .35s ease;mix-blend-mode:screen;
+    background:radial-gradient(circle,rgba(53,214,245,.20) 0%,rgba(47,124,255,.10) 36%,transparent 70%);
+    will-change:transform;
+  }
+  body.has-pointer .cursor-glow{opacity:.8}
+  .cursor-ring,.cursor-dot{position:fixed;left:0;top:0;pointer-events:none;z-index:90;opacity:0;transition:opacity .25s ease}
+  body.has-pointer .cursor-ring,body.has-pointer .cursor-dot{opacity:1}
+  .cursor-dot{width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:#9aeeff;box-shadow:0 0 14px 4px rgba(53,214,245,.85)}
+  .cursor-ring{
+    width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;
+    border:1px solid rgba(53,214,245,.45);box-shadow:inset 0 0 18px rgba(53,214,245,.2);
+    transition:width .2s ease,height .2s ease,margin .2s ease,border-color .2s ease,background .2s ease;
+  }
+  body.cursor-hot .cursor-ring{width:60px;height:60px;margin:-30px 0 0 -30px;border-color:rgba(53,214,245,.85);background:rgba(53,214,245,.06)}
+  #fxCanvas{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:.62}
+
+  .hero-orb{position:absolute;border-radius:50%;filter:blur(72px);opacity:.55;pointer-events:none;z-index:0;animation:floatOrb 14s ease-in-out infinite alternate}
+  .hero-orb.o1{width:340px;height:340px;right:-80px;top:30px;background:radial-gradient(circle,rgba(53,214,245,.38),transparent 65%)}
+  .hero-orb.o2{width:300px;height:300px;left:-110px;bottom:-70px;background:radial-gradient(circle,rgba(47,124,255,.32),transparent 65%);animation-duration:18s;animation-direction:alternate-reverse}
+  @keyframes floatOrb{0%{transform:translate3d(0,0,0) scale(1)}100%{transform:translate3d(-28px,24px,0) scale(1.08)}}
+  .hero .wrap{position:relative;z-index:1}
+
+  .grad{background-size:200% auto;animation:shimmer 7s linear infinite}
+  @keyframes shimmer{0%{background-position:0% 50%}100%{background-position:200% 50%}}
+
+  [data-tilt]{transform-style:preserve-3d;will-change:transform;transition:transform .18s cubic-bezier(.2,.8,.2,1)}
+  [data-tilt].is-tilting{transition:transform .05s linear}
+  .tilt-glare{
+    position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:1;opacity:0;
+    transition:opacity .25s ease;
+    background:radial-gradient(340px circle at var(--gx,50%) var(--gy,50%),rgba(130,235,255,.36),transparent 62%);
+  }
+  [data-tilt].is-tilting .tilt-glare{opacity:1}
+  .svc-card{position:relative;overflow:hidden}
+  .aud-card{position:relative;overflow:hidden;transition:border-color .25s ease,box-shadow .25s ease,background .25s ease}
+  .aud-card:hover{border-color:rgba(53,214,245,.42);background:rgba(255,255,255,.035);box-shadow:0 16px 44px rgba(0,0,0,.35),0 0 30px rgba(53,214,245,.09)}
+  .fact:hover,.svc-card:hover{border-color:rgba(53,214,245,.42);box-shadow:0 20px 55px rgba(0,0,0,.38),0 0 36px rgba(53,214,245,.09)}
+  .sys-card{transition:border-color .25s ease,box-shadow .25s ease}
+  .sys-card:hover{border-color:rgba(53,214,245,.32);box-shadow:0 26px 80px rgba(0,0,0,.45),0 0 46px rgba(53,214,245,.09)}
+  .sim-shell:hover{border-color:rgba(53,214,245,.24);box-shadow:0 24px 70px rgba(0,0,0,.35),0 0 44px rgba(53,214,245,.07)}
+  .arch-diagram{overflow:hidden;transition:border-color .25s ease,box-shadow .25s ease}
+  .arch-diagram:hover{border-color:rgba(53,214,245,.3);box-shadow:0 0 44px rgba(53,214,245,.08)}
+
+  .btn{position:relative;overflow:hidden}
+  .btn::after{content:"";position:absolute;top:0;left:-130%;width:60%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.3),transparent);transform:skewX(-20deg);transition:left .6s ease;pointer-events:none}
+  .btn:hover::after{left:160%}
+  .tab,.acc-item{transition:box-shadow .25s ease,border-color .2s ease,background .2s ease,color .2s ease}
+  .tab:hover,.acc-item:hover{box-shadow:0 0 0 1px rgba(53,214,245,.18),0 0 26px rgba(53,214,245,.07)}
+
+  .scroll-progress{position:absolute;left:0;bottom:-1px;height:2px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:var(--grad);box-shadow:0 0 14px rgba(53,214,245,.85);pointer-events:none}
+
+  @media (pointer:coarse){.cursor-glow,.cursor-ring,.cursor-dot{display:none}}
+  @media (prefers-reduced-motion:reduce){
+    .cursor-glow,.cursor-ring,.cursor-dot{display:none}
+    .hero-orb{animation:none}
+    .grad{animation:none}
+  }
+
+  @media print{
+    .topbar{position:static}
+    body::before{display:none}
+    body{background:#fff;color:#000}
+    #fxCanvas,.cursor-glow,.cursor-ring,.cursor-dot,.hero-orb{display:none}
+  }
+</style>
+</head>
+<body class="has-pointer">
+<a class="skip" href="#main">Saltar al contenido</a>
+
+<canvas id="fxCanvas" aria-hidden="true" width="2880" height="814" style="width: 1920px; height: 543px;"></canvas>
+<div class="cursor-glow" id="cursorGlow" aria-hidden="true" style="transform: translate3d(312px, 538px, 0px);"></div>
+<div class="cursor-ring" id="cursorRing" aria-hidden="true" style="transform: translate3d(312px, 538px, 0px);"></div>
+<div class="cursor-dot" id="cursorDot" aria-hidden="true" style="transform: translate3d(312px, 538px, 0px);"></div>
+
+<div class="topbar">
+  <div class="draft-banner" role="status">
+    <span class="pulse" aria-hidden="true"></span>
+    BORRADOR NO PUBLICADO — REVISIÓN HUMANA REQUERIDA
+  </div>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="#inicio" aria-label="Inglop, inicio">
+        <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect x="1" y="1" width="30" height="30" rx="8" fill="#0d2038" stroke="rgba(53,214,245,.55)"></rect>
+          <path d="M5.5 18.5h5l3-8.5 4.5 15 3-9.5h6" stroke="#35d6f5" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+        INGLOP
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#soluciones">Soluciones</a></li>
+        <li><a href="#en-accion">En acción</a></li>
+        <li><a href="#arquitectura">Arquitectura</a></li>
+        <li><a href="#servicios">Servicios</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+      <div class="nav-cta">
+        <a class="btn btn-primary btn-sm" href="#contacto">Solicitar evaluación</a>
+        <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="navLinks">Menú</button>
+      </div>
+      <span class="scroll-progress" id="scrollProgress" aria-hidden="true" style="transform: scaleX(0.9687);"></span>
+    </div>
+  </header>
+</div>
+
+<main id="main">
+
+  <section class="hero" id="inicio" aria-labelledby="hero-title">
+    <div class="hero-orb o1" aria-hidden="true"></div>
+    <div class="hero-orb o2" aria-hidden="true"></div>
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">Control térmico trazable · Hemocentros y laboratorios</p>
+        <h1 id="hero-title">Control térmico <span class="grad">trazable</span> para la <span class="grad">continuidad operativa</span> de su hemocentro.</h1>
+        <p class="lede">Monitoreo SCADA MOD1TEC con sondas Tipo A y Tipo B, registro en SQL local, alarmas por mail y reportes con QR. El panel corre en su red con WIN TR y TOKEN USB; el acceso remoto es por VPN. Sin nube pública.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#contacto">Solicitar evaluación</a>
+          <a class="btn btn-ghost" href="#en-accion">Ver MOD1TEC en acción</a>
+        </div>
+        <p class="hero-note">Especificaciones según Manual del Usuario MOD1TEC. Borrador no publicado.</p>
+      </div>
+      <div class="sys-card" aria-label="Esquema ilustrativo de la cadena de medición MOD1TEC" data-tilt="" style="--gx: 25.8%; --gy: 55.1%;">
+        <div class="sys-head"><span class="dot" aria-hidden="true"></span> Esquema del sistema <span class="tag">ilustrativo</span></div>
+        <ol class="sys-chain">
+          <li><span class="num">01</span><div><strong>Sonda Tipo A / B</strong><small>Mide la temperatura del equipo</small></div><em class="chip green">Mide</em></li>
+          <li><span class="num">02</span><div><strong>Concentrador · hasta 14 pts</strong><small>Lee, filtra y sube a la red Wi-Fi</small></div><em class="chip">Sube</em></li>
+          <li><span class="num">03</span><div><strong>WIN TR + TOKEN USB</strong><small>Registra, alarma y genera reportes</small></div><em class="chip">Registra</em></li>
+          <li><span class="num">04</span><div><strong>SQL local + VPN</strong><small>Histórico en la PC; remoto por VPN</small></div><em class="chip">Trazabilidad</em></li>
+        </ol>
+        <div class="sys-foot"><span><b>WIN TR</b></span><span><b>TOKEN USB</b></span><span><b>SQL local</b></span><span><b>VPN</b></span></div>
+      <div class="tilt-glare" aria-hidden="true"></div></div>
+    </div>
+  </section>
+
+  <section class="facts" aria-label="Datos verificados del sistema">
+    <div class="wrap">
+      <div class="facts-grid">
+        <article class="fact reveal" data-tilt="" style="--gx: 98.6%; --gy: 54.7%;">
+          <p class="fact-label">Sondas</p>
+          <p class="fact-value">Tipo A / Tipo B</p>
+          <p class="fact-desc">Tipo A: -45 a +70 °C. Tipo B: -120 a +100 °C.</p>
+          <p class="fact-meta">Error total ±0,5 °C + 1 díg. / ±1 °C · acero y bronce</p>
+        <div class="tilt-glare" aria-hidden="true"></div></article>
+        <article class="fact reveal" data-tilt="" style="--gx: 39.1%; --gy: 37.6%;">
+          <p class="fact-label">Capacidad</p>
+          <p class="fact-value">14 pts por concentrador</p>
+          <p class="fact-desc">Hasta 3.500 puntos de medición por sistema.</p>
+          <p class="fact-meta">Entradas 1-12 Tipo A · 13-14 Tipo B</p>
+        <div class="tilt-glare" aria-hidden="true"></div></article>
+        <article class="fact reveal" data-tilt="" style="--gx: 9.0%; --gy: 53.9%;">
+          <p class="fact-label">Datos</p>
+          <p class="fact-value">SQL local + VPN</p>
+          <p class="fact-desc">Sin nube pública. El histórico vive en la PC del panel.</p>
+          <p class="fact-meta">Movible a servidor, FTP o VPN</p>
+        <div class="tilt-glare" aria-hidden="true"></div></article>
+        <article class="fact reveal" data-tilt="">
+          <p class="fact-label">Evidencia</p>
+          <p class="fact-value">Reportes con QR</p>
+          <p class="fact-desc">Fecha, hora y QR verificables en papel y digital.</p>
+          <p class="fact-meta">Cada 4 h por defecto · configurable</p>
+        <div class="tilt-glare" aria-hidden="true"></div></article>
+      </div>
+      <p class="micro" style="margin-top:.8rem">Datos: Manual del Usuario MOD1TEC. [DECISIÓN PENDIENTE: Estándar/Mini vs v1/v2]</p>
+    </div>
+  </section>
+
+  <section class="clients-strip" aria-label="Clientes de referencia">
+    <div class="wrap clients-inner">
+      <p class="clients-label">Clientes de referencia</p>
+      <ul class="client-words">
+        <li>FUHESA</li>
+        <li>FUNDOSOL</li>
+        <li>CENSSA</li>
+      </ul>
+      <p class="clients-note">Nacionales e internacionales. Nombres según sitio vigente; uso de marca sujeto a autorización escrita.</p>
+    </div>
+  </section>
+
+  <section class="section" id="soluciones" aria-labelledby="sol-title">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">Soluciones</p>
+        <h2 id="sol-title">Tres líneas para un mismo estándar de control.</h2>
+        <p>Del registro térmico al equipamiento y la instalación eléctrica, con servicio técnico.</p>
+      </div>
+      <div class="solutions">
+        <article class="sol-row reveal">
+          <div class="sol-num">01</div>
+          <div class="sol-main">
+            <h3>Monitoreo SCADA MOD1TEC</h3>
+            <p>Monitoreo y registro de temperatura con sondas Tipo A y Tipo B, concentradores de hasta 14 puntos, panel WIN TR con TOKEN USB, base SQL local y reportes con QR. Control de calidad en hemocentros según normas ANMAT/AABB.</p>
+            <div class="sol-tags">
+              <span class="tag">Hemocentros</span>
+              <span class="tag">ANMAT / AABB</span>
+              <span class="tag">WIN TR + SQL local</span>
+            </div>
+            <span class="pending-note">[DECISIÓN PENDIENTE: Estándar/Mini vs v1/v2]</span>
+          </div>
+          <div class="sol-side">
+            <p>Incluye alarmas configurables, historial exportable y acceso remoto por VPN. Sin nube pública.</p>
+            <a href="#contacto">Consultar alcance →</a>
+          </div>
+        </article>
+
+        <article class="sol-row reveal">
+          <div class="sol-num">02</div>
+          <div class="sol-main">
+            <h3>Reparación de equipamiento médico</h3>
+            <p>Servicio técnico sobre centrífugas, centrífugas refrigeradas, pipetas, micropipetas y balanzas.</p>
+            <div class="sol-tags">
+              <span class="tag">Centrífugas</span>
+              <span class="tag">Refrigeradas</span>
+              <span class="tag">Pipetas y balanzas</span>
+            </div>
+          </div>
+          <div class="sol-side">
+            <p>Evaluación técnica del equipo y alcance de reparación a definir en cada caso.</p>
+            <a href="#contacto">Consultar alcance →</a>
+          </div>
+        </article>
+
+        <article class="sol-row reveal">
+          <div class="sol-num">03</div>
+          <div class="sol-main">
+            <h3>Certificaciones eléctricas y puesta a tierra</h3>
+            <p>Medición de puesta a tierra y certificados para medidor (DCI).</p>
+            <div class="sol-tags">
+              <span class="tag">Puesta a tierra</span>
+              <span class="tag">Certificado DCI</span>
+            </div>
+          </div>
+          <div class="sol-side">
+            <p>Alcance documental y formato del certificado: [DATO FALTANTE].</p>
+            <a href="#contacto">Consultar alcance →</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt" id="en-accion" aria-labelledby="sim-title">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">En acción</p>
+        <h2 id="sim-title">MOD1TEC en acción: del equipo a la señal verificada.</h2>
+        <p>Elija un estado y vea qué hace el sistema, según el Manual del Usuario MOD1TEC.</p>
+      </div>
+      <div class="sim-shell reveal">
+        <div class="sim-top">
+          <div class="tabs" role="tablist" aria-label="Estados simulados de MOD1TEC">
+            <button class="tab" id="simtab-normal" role="tab" aria-selected="true" aria-controls="sim-normal" type="button">Operación normal</button>
+            <button class="tab" id="simtab-low" role="tab" aria-selected="false" aria-controls="sim-low" type="button" tabindex="-1">Baja temperatura</button>
+            <button class="tab" id="simtab-loss" role="tab" aria-selected="false" aria-controls="sim-loss" type="button" tabindex="-1">Pérdida de concentrador</button>
+            <button class="tab" id="simtab-sensor" role="tab" aria-selected="false" aria-controls="sim-sensor" type="button" tabindex="-1">Sensor desconectado</button>
+            <button class="tab" id="simtab-token" role="tab" aria-selected="false" aria-controls="sim-token" type="button" tabindex="-1">TOKEN USB desconectado</button>
+          </div>
+        </div>
+        <div class="sim-label">
+          <span class="tag amber">Simulación ilustrativa basada en comportamiento de manual</span>
+          <span>Los valores son de ejemplo.</span>
+        </div>
+
+        <div class="sim-panel tone-green" id="sim-normal" role="tabpanel" aria-labelledby="simtab-normal">
+          <div class="sim-col">
+            <div class="col-head"><b>01</b> Sonda / Equipo</div>
+            <p class="sim-equip">Heladera de hemocomponentes</p>
+            <p class="sim-type">Sonda Tipo A · ejemplo</p>
+            <div class="sim-reading">4,2 °C</div>
+            <span class="badge">En rango</span>
+            <p class="sim-small">Consigna de ejemplo: 2-6 °C. La consigna real es de cada cliente y equipo.</p>
+          </div>
+          <div class="sim-col">
+            <div class="col-head"><b>02</b> Condición / WIN TR</div>
+            <ul class="sim-list">
+              <li>WIN TR muestra el valor en pantalla, ordenado por concentrador y cuarto.</li>
+              <li>Sin alarma: el valor está dentro del rango configurado.</li>
+              <li>El registro en SQL local se inserta solo cuando el valor cambia.</li>
+            </ul>
+          </div>
+          <div class="sim-col">
+            <div class="col-head"><b>03</b> Señal real verificada</div>
+            <span class="signal-badge">En rango</span>
+            <dl class="signal-rows">
+              <div><dt>Alarma sonora</dt><dd>No</dd></div>
+              <div><dt>Mail</dt><dd>No</dd></div>
+              <div><dt>Pantalla</dt><dd>Valor normal</dd></div>
+              <div><dt>Registro</dt><dd>SQL local</dd></div>
+            </dl>
+          </div>
+        </div>
+
+        <div class="sim-panel tone-violet" id="sim-low" role="tabpanel" aria-labelledby="simtab-low" hidden="">
+          <div class="sim-col">
+            <div class="col-head"><b>01</b> Sonda / Equipo</div>
+            <p class="sim-equip">Heladera de hemocomponentes</p>
+            <p class="sim-type">Sonda Tipo A · ejemplo</p>
+            <div class="sim-reading">1,4 °C</div>
+            <span class="badge">Bajo mínimo</span>
+            <p class="sim-small">El valor está por debajo de la temperatura mínima configurada.</p>
+          </div>
+          <div class="sim-col">
+            <div class="col-head"><b>02</b> Condición / WIN TR</div>
+            <ul class="sim-list">
+              <li>El fondo del valor medido cambia a violeta en la pantalla.</li>
+              <li>No se genera alarma sonora.</li>
+              <li>No se envía mail.</li>
+              <li>El operador debe verlo en pantalla: es un aviso solo visual.</li>
+            </ul>
+          </div>
+          <div class="sim-col">
+            <div class="col-head"><b>03</b> Señal real verificada</div>
+            <span class="signal-badge">Aviso solo visual</span>
+            <dl class="signal-rows">
+              <div><dt>Alarma sonora</dt><dd>No</dd></div>
+              <div><dt>Mail</dt><dd>No</dd></div>
+              <div><dt>Pantalla</dt><dd>Fondo violeta</dd></div>
+              <div><dt>Acción</dt><dd>Revisión del operador</dd></div>
+            </dl>
+          </div>
+        </div>
+
+        <div class="sim-panel tone-amber" id="sim-loss" role="tabpanel" aria-labelledby="simtab-loss" hidden="">
+          <div class="sim-col">
+            <div class="col-head"><b>01</b> Sonda / Equipo</div>
+            <p class="sim-equip">Concentrador 1</p>
+            <p class="sim-type">Sin comunicación</p>
+            <div class="sim-reading">— —</div>
+            <span class="badge">Sin datos</span>
+            <p class="sim-small">En pantalla los valores quedan congelados, con los números en verde claro.</p>
+          </div>
+          <div class="sim-col">
+            <div class="col-head"><b>02</b> Condición / WIN TR</div>
+            <div class="sim-timer"><span>0 s</span><span class="track" aria-hidden="true"><i></i></span><span>30 s</span></div>
+            <ul class="sim-list">
+              <li>El sistema espera 30 segundos antes de disparar la alarma.</li>
+              <li>Es el tiempo típico de reposición ante un microcorte.</li>
+              <li>Mail de pérdida con las últimas lecturas tomadas.</li>
+              <li>Al volver: mail con las primeras lecturas obtenidas.</li>
+            </ul>
+          </div>
+          <div class="sim-col">
+            <div class="col-head"><b>03</b> Señal real verificada</div>
+            <span class="signal-badge">Alarma tras 30 s</span>
+            <dl class="signal-rows">
+              <div><dt>Espera</dt><dd>30 s</dd></div>
+              <div><dt>Mail</dt><dd>Pérdida y recuperación</dd></div>
+              <div><dt>Pantalla</dt><dd>Valores congelados</dd></div>
+              <div><dt>Medición</dt><dd>Detenida</dd></div>
+            </dl>
+          </div>
+        </div>
+
+        <div class="sim-panel tone-red" id="sim-sensor" role="tabpanel" aria-labelledby="simtab-sensor" hidden="">
+          <div class="sim-col">
+            <div class="col-head"><b>01</b> Sonda / Equipo</div>
+            <p class="sim-equip">Punto de medición</p>
+            <p class="sim-type">Sonda desconectada o fallando</p>
+            <div class="sim-reading">-127 °C</div>
+            <span class="badge">Sin alarma</span>
+            <p class="sim-small">También puede mostrarse -294 °C. No es una temperatura real.</p>
+          </div>
+          <div class="sim-col">
+            <div class="col-head"><b>02</b> Condición / WIN TR</div>
+            <ul class="sim-list">
+              <li>El valor -127 °C o -294 °C indica sensor desconectado o falla.</li>
+              <li>No emite alarma: puede tratarse de un reemplazo de sonda en curso.</li>
+              <li>Al conectar la sonda nueva, el concentrador se resetea solo.</li>
+              <li>Si no hubo reemplazo, revisar conexión del alargue y sonda.</li>
+            </ul>
+          </div>
+          <div class="sim-col">
+            <div class="col-head"><b>03</b> Señal real verificada</div>
+            <span class="signal-badge">Valor indicador</span>
+            <dl class="signal-rows">
+              <div><dt>Alarma</dt><dd>No</dd></div>
+              <div><dt>Mail</dt><dd>No</dd></div>
+              <div><dt>Pantalla</dt><dd>-127 / -294 °C</dd></div>
+              <div><dt>Acción</dt><dd>Revisar sonda</dd></div>
+            </dl>
+          </div>
+        </div>
+
+        <div class="sim-panel tone-red" id="sim-token" role="tabpanel" aria-labelledby="simtab-token" hidden="">
+          <div class="sim-col">
+            <div class="col-head"><b>01</b> Sonda / Equipo</div>
+            <p class="sim-equip">PC del panel</p>
+            <p class="sim-type">TOKEN USB desconectado</p>
+            <div class="sim-reading">TOKEN</div>
+            <span class="badge">Desconectado</span>
+            <p class="sim-small">Dispositivo amarillo y negro, tipo pendrive, en un puerto USB de la PC.</p>
+          </div>
+          <div class="sim-col">
+            <div class="col-head"><b>02</b> Condición / WIN TR</div>
+            <div class="sim-timer"><span>0 min</span><span class="track" aria-hidden="true"><i></i></span><span>30 min</span></div>
+            <ul class="sim-list">
+              <li>WIN TR sigue funcionando 30 minutos.</li>
+              <li>Si el TOKEN no se reconecta, el programa se cierra automáticamente.</li>
+              <li>Se pierde el monitoreo hasta reconectarlo.</li>
+            </ul>
+          </div>
+          <div class="sim-col">
+            <div class="col-head"><b>03</b> Señal real verificada</div>
+            <span class="signal-badge">Cierre a los 30 min</span>
+            <dl class="signal-rows">
+              <div><dt>Pantalla</dt><dd>Sin panel</dd></div>
+              <div><dt>Registro</dt><dd>Se detiene</dd></div>
+              <div><dt>Acción</dt><dd>Reconectar TOKEN</dd></div>
+              <div><dt>Licencia</dt><dd>TOKEN obligatorio</dd></div>
+            </dl>
+          </div>
+        </div>
+
+        <p class="sim-foot">Simulación ilustrativa basada en comportamiento de manual. No representa datos de una instalación real ni métricas de clientes.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="perspectivas" aria-labelledby="aud-title">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">Dos perspectivas</p>
+        <h2 id="aud-title">La misma instalación, <span class="grad">dos lecturas</span>.</h2>
+        <p>Según quién la use: control diario o auditoría. Elija una perspectiva.</p>
+      </div>
+      <div class="aud-shell reveal">
+        <div class="tabs" role="tablist" aria-label="Perspectivas de uso">
+          <button class="tab" id="audtab-cal" role="tab" aria-selected="true" aria-controls="aud-cal" type="button">Calidad y Laboratorio</button>
+          <button class="tab" id="audtab-dir" role="tab" aria-selected="false" aria-controls="aud-dir" type="button" tabindex="-1">Dirección y Auditoría ANMAT / AABB</button>
+        </div>
+        <div class="aud-panel" id="aud-cal" role="tabpanel" aria-labelledby="audtab-cal">
+          <p class="aud-lead">Para el día a día del laboratorio: qué se lee, qué se ve en pantalla y qué evidencia queda.</p>
+          <div class="aud-grid">
+            <article class="aud-card" data-tilt="" style="--gx: 54.0%; --gy: 74.3%;">
+              <span class="aud-kicker">Control diario</span>
+              <h3>Una pantalla por concentrador y cuarto</h3>
+              <p>Los puntos se ordenan por concentrador y por el cuarto donde está cada equipo. Cada punto muestra nombre, valor y estado.</p>
+            <div class="tilt-glare" aria-hidden="true"></div></article>
+            <article class="aud-card" data-tilt="">
+              <span class="aud-kicker">Lectura WIN TR</span>
+              <h3>Máxima con mail, mínima solo visual</h3>
+              <p>La alarma de máxima, si está habilitada, suena y envía mail tras RETR ALARM SEG. El aviso de mínima cambia el fondo a violeta y no notifica.</p>
+            <div class="tilt-glare" aria-hidden="true"></div></article>
+            <article class="aud-card" data-tilt="" style="--gx: 55.9%; --gy: 56.9%;">
+              <span class="aud-kicker">Reporte</span>
+              <h3>QR y fecha/hora verificables</h3>
+              <p>El impreso incluye fecha y hora de creación y un QR con el mismo dato. El digital BMP agrega la hora de guardado; los tres deben coincidir.</p>
+            <div class="tilt-glare" aria-hidden="true"></div></article>
+            <article class="aud-card" data-tilt="">
+              <span class="aud-kicker">Historial</span>
+              <h3>Alertas e histórico exportable</h3>
+              <p>El historial de alarmas se exporta a Excel o texto. Los reportes gráficos admiten zoom y exportación a Excel, PDF o XMF.</p>
+            <div class="tilt-glare" aria-hidden="true"></div></article>
+          </div>
+        </div>
+        <div class="aud-panel" id="aud-dir" role="tabpanel" aria-labelledby="audtab-dir" hidden="">
+          <p class="aud-lead">Para la dirección técnica y la auditoría: dónde viven los datos, cómo se accede y qué se puede demostrar.</p>
+          <div class="aud-grid">
+            <article class="aud-card" data-tilt="">
+              <span class="aud-kicker">Trazabilidad</span>
+              <h3>Base SQL local</h3>
+              <p>Registro continuo con fecha y hora exactas; guarda una fila solo cuando el valor cambia. La base vive en la PC donde corre WIN TR.</p>
+            <div class="tilt-glare" aria-hidden="true"></div></article>
+            <article class="aud-card" data-tilt="">
+              <span class="aud-kicker">Respaldo y ubicación</span>
+              <h3>Local, servidor, FTP o VPN</h3>
+              <p>La tabla de históricos puede moverse a un servidor, FTP o VPN. La política de respaldo se define con el servicio técnico.</p>
+            <div class="tilt-glare" aria-hidden="true"></div></article>
+            <article class="aud-card" data-tilt="">
+              <span class="aud-kicker">Acceso remoto</span>
+              <h3>VPN, no nube pública</h3>
+              <p>El monitoreo remoto se hace por VPN a la red del panel. No hay nube pública gestionada por Inglop.</p>
+            <div class="tilt-glare" aria-hidden="true"></div></article>
+            <article class="aud-card" data-tilt="">
+              <span class="aud-kicker">Cumplimiento</span>
+              <h3>Control según ANMAT / AABB</h3>
+              <p>El control de calidad en hemocentros se realiza según normas ANMAT/AABB. Eso no equivale a certificación del organismo.</p>
+            <div class="tilt-glare" aria-hidden="true"></div></article>
+            <article class="aud-card" data-tilt="">
+              <span class="aud-kicker">Eléctrico</span>
+              <h3>Puesta a tierra y DCI</h3>
+              <p>Medición de puesta a tierra y certificados para medidor (DCI). Alcance documental y formato del certificado: [DATO FALTANTE].</p>
+            <div class="tilt-glare" aria-hidden="true"></div></article>
+            <article class="aud-card" data-tilt="">
+              <span class="aud-kicker">Límites</span>
+              <h3>Lo que no afirmamos</h3>
+              <p>Sin API, sin analíticas predictivas, sin nube pública, sin certificación ANMAT/AABB propia. Los rangos son los de cada sonda, no -150 °C.</p>
+            <div class="tilt-glare" aria-hidden="true"></div></article>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt" id="arquitectura" aria-labelledby="arch-title">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">Arquitectura</p>
+        <h2 id="arch-title">Tres capas, una operación.</h2>
+        <p>Campo, control y trazabilidad. Seleccione una capa en la lista o en el diagrama.</p>
+      </div>
+      <div class="arch-grid reveal">
+        <div class="acc" id="archAcc">
+          <article class="acc-item is-active" data-layer="0">
+            <h3 style="margin:0"><button class="acc-btn" type="button" aria-expanded="true" aria-controls="arch-panel-0">
+              <span class="acc-num">CAPA 01</span><span>Campo</span><span class="plus" aria-hidden="true">+</span>
+            </button></h3>
+            <div class="acc-panel" id="arch-panel-0">
+              <p>Sondas Tipo A (-45 a +70 °C) y Tipo B (-120 a +100 °C), más concentradores de hasta 14 puntos.</p>
+              <ul>
+                <li>Entradas 1-12 para Tipo A; 13-14 para Tipo B.</li>
+                <li>Alargues blindados de 3 hilos; reemplazo de sonda en caliente con reseteo automático.</li>
+                <li>Wi-Fi con una IP fija por concentrador; hasta 30 m a la antena.</li>
+              </ul>
+            </div>
+          </article>
+          <article class="acc-item" data-layer="1">
+            <h3 style="margin:0"><button class="acc-btn" type="button" aria-expanded="false" aria-controls="arch-panel-1">
+              <span class="acc-num">CAPA 02</span><span>Control y Licencia</span><span class="plus" aria-hidden="true">+</span>
+            </button></h3>
+            <div class="acc-panel" id="arch-panel-1" hidden="">
+              <p>Software WIN TR en una PC Windows 7 o superior, con TOKEN USB obligatorio.</p>
+              <ul>
+                <li>Si el TOKEN se desconecta, el programa se cierra a los 30 minutos.</li>
+                <li>Ajustes de alarma con nivel 9 (máximo 10): RETR ALARM SEG, REPT ALARM MIN e histéresis.</li>
+                <li>Ajustes Especiales (INVÁLIDOS, MAIL, REPORTES AUTOMÁTICOS) solo los realiza el servicio técnico.</li>
+              </ul>
+            </div>
+          </article>
+          <article class="acc-item" data-layer="2">
+            <h3 style="margin:0"><button class="acc-btn" type="button" aria-expanded="false" aria-controls="arch-panel-2">
+              <span class="acc-num">CAPA 03</span><span>Datos y Trazabilidad</span><span class="plus" aria-hidden="true">+</span>
+            </button></h3>
+            <div class="acc-panel" id="arch-panel-2" hidden="">
+              <p>Base SQL local en la PC del panel, con históricos movibles a servidor, FTP o VPN.</p>
+              <ul>
+                <li>Reportes automáticos cada 4 h por defecto (configurable) y reportes con QR.</li>
+                <li>Reportes impresos y digitales BMP con fecha, hora y QR; exportación a Excel, PDF o XMF.</li>
+                <li>Acceso remoto por VPN, sin nube pública.</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+
+        <div class="arch-diagram" data-tilt="" style="--gx: 24.8%; --gy: 48.5%;">
+          <svg viewBox="0 0 560 520" role="img" aria-labelledby="iso-title iso-desc">
+            <title id="iso-title">Diagrama de tres capas del sistema MOD1TEC</title>
+            <desc id="iso-desc">Capa 01 Campo: sondas y concentradores. Capa 02 Control y licencia: WIN TR y TOKEN USB. Capa 03 Datos y trazabilidad: SQL local, VPN y reportes con QR.</desc>
+            <line x1="280" y1="18" x2="280" y2="486" stroke="rgba(255,255,255,.08)" stroke-dasharray="3 7"></line>
+            <g class="iso-layer is-active" data-layer="0" transform="translate(0,30)" role="button" tabindex="0" aria-label="Capa 01 Campo: sondas y concentradores">
+              <path class="face-side" d="M130 50 L280 100 L280 132 L130 82 Z"></path>
+              <path class="face-side" d="M430 50 L280 100 L280 132 L430 82 Z"></path>
+              <path class="face-top" d="M280 0 L430 50 L280 100 L130 50 Z"></path>
+              <circle cx="280" cy="16" r="3" fill="#35d6f5"></circle>
+              <text x="280" y="43" text-anchor="middle" class="iso-num">CAPA 01</text>
+              <text x="280" y="63" text-anchor="middle" class="iso-name">Campo</text>
+              <text x="280" y="79" text-anchor="middle" class="iso-sub">Sondas · 14 pts</text>
+            </g>
+            <g class="iso-layer" data-layer="1" transform="translate(0,170)" role="button" tabindex="0" aria-label="Capa 02 Control y licencia: WIN TR y TOKEN USB">
+              <path class="face-side" d="M130 50 L280 100 L280 132 L130 82 Z"></path>
+              <path class="face-side" d="M430 50 L280 100 L280 132 L430 82 Z"></path>
+              <path class="face-top" d="M280 0 L430 50 L280 100 L130 50 Z"></path>
+              <circle cx="280" cy="16" r="3" fill="#35d6f5"></circle>
+              <text x="280" y="43" text-anchor="middle" class="iso-num">CAPA 02</text>
+              <text x="280" y="63" text-anchor="middle" class="iso-name">Control y licencia</text>
+              <text x="280" y="79" text-anchor="middle" class="iso-sub">WIN TR · TOKEN USB</text>
+            </g>
+            <g class="iso-layer" data-layer="2" transform="translate(0,310)" role="button" tabindex="0" aria-label="Capa 03 Datos y trazabilidad: SQL local, VPN y reportes con QR">
+              <path class="face-side" d="M130 50 L280 100 L280 132 L130 82 Z"></path>
+              <path class="face-side" d="M430 50 L280 100 L280 132 L430 82 Z"></path>
+              <path class="face-top" d="M280 0 L430 50 L280 100 L130 50 Z"></path>
+              <circle cx="280" cy="16" r="3" fill="#35d6f5"></circle>
+              <text x="280" y="43" text-anchor="middle" class="iso-num">CAPA 03</text>
+              <text x="280" y="63" text-anchor="middle" class="iso-name">Datos y trazabilidad</text>
+              <text x="280" y="79" text-anchor="middle" class="iso-sub">SQL local · VPN · QR</text>
+            </g>
+          </svg>
+          <p class="diagram-cap">Diagrama ilustrativo · seleccionable</p>
+        <div class="tilt-glare" aria-hidden="true"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="tiempos" aria-labelledby="times-title">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">Tiempos y estados</p>
+        <h2 id="times-title">Lo que el manual define, en una vista.</h2>
+        <p>Esperas, cierres y reportes que el sistema trata distinto. Los valores son los documentados; las barras son ilustrativas.</p>
+      </div>
+      <div class="example-panel reveal">
+        <div class="example-head">
+          <h3>Tiempos y comportamientos</h3>
+          <span class="example-stamp">DATOS DE EJEMPLO — NO REPRESENTAN MÉTRICAS DE CLIENTES REALES</span>
+        </div>
+        <div class="bars">
+          <div class="bar-row">
+            <div class="bar-label">Pérdida de concentrador<small>espera antes de alarmar</small></div>
+            <div class="bar-track"><span class="bar-fill c-amber" style="--w:10%"></span></div>
+            <div class="bar-value">30 s</div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label">Cierre por TOKEN USB desconectado<small>WIN TR se cierra si no se reconecta</small></div>
+            <div class="bar-track"><span class="bar-fill c-red" style="--w:36%"></span></div>
+            <div class="bar-value">30 min</div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label">Reporte automático<small>frecuencia configurable</small></div>
+            <div class="bar-track"><span class="bar-fill c-blue" style="--w:78%"></span></div>
+            <div class="bar-value">cada 4 h por defecto</div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label">Aviso de baja temperatura<small>solo visual, fondo violeta</small></div>
+            <div class="bar-track"><span class="bar-na">sin notificación</span></div>
+            <div class="bar-value">sin mail</div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label">Sensor desconectado<small>-127 °C / -294 °C</small></div>
+            <div class="bar-track"><span class="bar-na">sin alarma</span></div>
+            <div class="bar-value">sin alarma</div>
+          </div>
+        </div>
+        <p class="example-foot">Barras ilustrativas, no a escala. Valores tomados del Manual del Usuario MOD1TEC.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt" id="testimonios" aria-labelledby="test-title">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">Testimonios</p>
+        <h2 id="test-title">Evidencia de clientes, pendiente de autorización.</h2>
+        <p>No publicamos citas sin aprobación escrita. Espacios reservados para testimonios verificados.</p>
+      </div>
+      <div class="testimonials">
+        <article class="tcard reveal" data-tilt="">
+          <p class="q" aria-hidden="true">“</p>
+          <p class="tplaceholder">[FALTA DE DATO: testimonio aprobado de cliente]</p>
+          <p class="tfoot">[FALTA DE DATO: nombre, rol e institución]<br>Uso de nombre y logo sujeto a autorización escrita.</p>
+        <div class="tilt-glare" aria-hidden="true"></div></article>
+        <article class="tcard reveal" data-tilt="" style="--gx: 52.1%; --gy: 13.6%;">
+          <p class="q" aria-hidden="true">“</p>
+          <p class="tplaceholder">[FALTA DE DATO: testimonio aprobado de cliente]</p>
+          <p class="tfoot">[FALTA DE DATO: nombre, rol e institución]<br>Uso de nombre y logo sujeto a autorización escrita.</p>
+        <div class="tilt-glare" aria-hidden="true"></div></article>
+        <article class="tcard reveal" data-tilt="">
+          <p class="q" aria-hidden="true">“</p>
+          <p class="tplaceholder">[FALTA DE DATO: testimonio aprobado de cliente]</p>
+          <p class="tfoot">[FALTA DE DATO: nombre, rol e institución]<br>Uso de nombre y logo sujeto a autorización escrita.</p>
+        <div class="tilt-glare" aria-hidden="true"></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="servicios" aria-labelledby="svc-title">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">Servicios</p>
+        <h2 id="svc-title">Cuatro servicios, un mismo proveedor.</h2>
+        <p>Monitoreo, control de calidad, reparación y certificación eléctrica para instituciones de salud.</p>
+      </div>
+      <div class="svc-grid">
+        <article class="svc-card reveal" data-tilt="">
+          <span class="svc-tag">Monitoreo</span>
+          <h3>Monitoreo SCADA MOD1TEC</h3>
+          <p>Sondas Tipo A/B, concentradores de 14 puntos, panel WIN TR con TOKEN USB, SQL local y reportes con QR.</p>
+        <div class="tilt-glare" aria-hidden="true"></div></article>
+        <article class="svc-card reveal" data-tilt="" style="--gx: 61.0%; --gy: 87.2%;">
+          <span class="svc-tag">Calidad</span>
+          <h3>Control de calidad en hemocentros</h3>
+          <p>Equipos protocolizados y software de control de calidad según normas ANMAT/AABB.</p>
+        <div class="tilt-glare" aria-hidden="true"></div></article>
+        <article class="svc-card reveal" data-tilt="">
+          <span class="svc-tag">Servicio técnico</span>
+          <h3>Reparación de equipamiento médico</h3>
+          <p>Centrífugas, centrífugas refrigeradas, pipetas, micropipetas y balanzas.</p>
+        <div class="tilt-glare" aria-hidden="true"></div></article>
+        <article class="svc-card reveal" data-tilt="">
+          <span class="svc-tag">Eléctrico</span>
+          <h3>Certificaciones eléctricas</h3>
+          <p>Medición de puesta a tierra y certificados para medidor (DCI).</p>
+        <div class="tilt-glare" aria-hidden="true"></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq" aria-labelledby="faq-title">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">FAQ</p>
+        <h2 id="faq-title">Lo que preguntan antes.</h2>
+        <p>Alcance técnico real, sin promesas que el manual no sostenga.</p>
+      </div>
+      <div class="faq-list reveal">
+        <details>
+          <summary>¿Qué rangos miden las sondas?</summary>
+          <p>La sonda <strong>Tipo A</strong> mide de -45 a +70 °C, es digital, de acero inoxidable, con error total de ±0,5 °C + 1 dígito. La sonda <strong>Tipo B</strong> mide de -120 a +100 °C, es analógica con compensación en el concentrador y su error total es de ±1 °C. No existe una sonda de -150 °C.</p>
+        </details>
+        <details>
+          <summary>¿Los datos van a la nube?</summary>
+          <p>No. El panel <strong>WIN TR</strong>, el <strong>TOKEN USB</strong> y la base <strong>SQL local</strong> corren en una PC Windows de su red. El acceso remoto se hace por <strong>VPN</strong> o moviendo el histórico a un servidor, FTP o VPN. No hay nube pública gestionada por Inglop.</p>
+        </details>
+        <details>
+          <summary>¿Cómo funciona el TOKEN USB?</summary>
+          <p>Es un dispositivo amarillo y negro tipo pendrive que debe permanecer conectado en un puerto USB de la PC. Si se desconecta, <strong>WIN TR se cierra automáticamente a los 30 minutos</strong> y se pierde el monitoreo hasta reconectarlo.</p>
+        </details>
+        <details>
+          <summary>¿Una baja temperatura envía mail o suena?</summary>
+          <p>No. Los avisos de <strong>baja temperatura son solo visuales</strong>: el fondo del valor cambia a violeta en la pantalla. No emiten alarma sonora ni mail. Las alarmas con mail corresponden a temperatura máxima y a pérdida de concentrador.</p>
+        </details>
+        <details>
+          <summary>¿Qué significan -127 °C o -294 °C?</summary>
+          <p>Indican que la <strong>sonda está desconectada o fallando</strong>. No es una temperatura real y el sistema <strong>no emite alarma</strong>, porque puede tratarse de un reemplazo de sonda en curso.</p>
+        </details>
+        <details>
+          <summary>¿Cómo se valida un reporte con QR?</summary>
+          <p>El reporte impreso incluye la fecha y hora de creación y un QR con exactamente ese dato. El digital BMP agrega la hora y fecha de guardado. Es válido solo si <strong>los tres datos coinciden</strong>. Exportación PDF/XMF disponible desde reportes gráficos; si el PDF lleva QR: [DATO FALTANTE].</p>
+        </details>
+        <details>
+          <summary>¿El sistema está certificado por ANMAT?</summary>
+          <p>No. El <strong>control de calidad en hemocentros se realiza según normas ANMAT/AABB</strong>. Eso no equivale a una certificación del organismo ni a una aprobación del sistema.</p>
+        </details>
+        <details>
+          <summary>¿Qué cubren la certificación DCI y las reparaciones?</summary>
+          <p>Se realizan <strong>medición de puesta a tierra y certificados para medidor (DCI)</strong>, y reparación de <strong>centrífugas, centrífugas refrigeradas, pipetas, micropipetas y balanzas</strong>. El alcance documental del certificado y los plazos de reparación: [DATO FALTANTE].</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt" id="contacto" aria-labelledby="contact-title">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">Siguiente paso</p>
+        <h2 id="contact-title">Solicitar evaluación técnica</h2>
+        <p>Revisamos su circuito de temperatura y definimos alcance, sondas y arquitectura. La evaluación es una conversación técnica, no una cotización automática.</p>
+      </div>
+      <div class="conv-grid reveal">
+        <div>
+          <p style="font-size:.9rem;color:#b6c6d8">Qué miramos en la evaluación:</p>
+          <ol class="diag-steps">
+            <li>Relevamiento de equipos, puntos críticos y rangos de consigna.</li>
+            <li>Elección de sonda y revisión de red, IPs y ubicación del panel.</li>
+            <li>Alarmas, reportes, respaldo y acceso remoto por VPN.</li>
+            <li>Necesidades de reparación de equipamiento o certificación DCI.</li>
+          </ol>
+          <div class="contact-card">
+            <h3>Contacto directo</h3>
+            <a href="mailto:info@inglop.com.ar">info@inglop.com.ar</a>
+            <a href="tel:+541144722891">11-4472-2891</a>
+            <a class="btn btn-wa" href="https://wa.me/5491144722891" target="_blank" rel="noopener" style="">Escribir por WhatsApp</a>
+            <p class="micro" style="margin-top:.5rem">Coordinación por email o WhatsApp. Sin SLA comprometido en este borrador.</p>
+          </div>
+        </div>
+
+        <form class="form-card" id="eval-form" action="#" method="post" aria-describedby="form-flag form-msg">
+          <div class="form-flag" id="form-flag">SIN BACKEND ACTIVO — usar CTA directo a WhatsApp o correo</div>
+          <h3>Solicitar evaluación</h3>
+          <div class="field-row">
+            <div class="field">
+              <label for="f-nombre">Nombre y apellido</label>
+              <input id="f-nombre" name="nombre" type="text" autocomplete="name" placeholder="Nombre" required="">
+            </div>
+            <div class="field">
+              <label for="f-inst">Institución</label>
+              <input id="f-inst" name="institucion" type="text" autocomplete="organization" placeholder="Hemocentro, laboratorio…" required="">
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="f-rol">Rol o área</label>
+              <input id="f-rol" name="rol" type="text" placeholder="Dirección técnica, calidad…">
+            </div>
+            <div class="field">
+              <label for="f-tel">Teléfono o WhatsApp</label>
+              <input id="f-tel" name="telefono" type="tel" autocomplete="tel" placeholder="Código y número">
+            </div>
+          </div>
+          <div class="field">
+            <label for="f-mail">Email institucional</label>
+            <input id="f-mail" name="email" type="email" autocomplete="email" placeholder="nombre@institucion.org" required="">
+          </div>
+          <div class="field">
+            <label for="f-tema">Alcance de interés</label>
+            <select id="f-tema" name="tema">
+              <option value="">Seleccionar…</option>
+              <option>Monitoreo SCADA MOD1TEC</option>
+              <option>Reparación de equipamiento médico</option>
+              <option>Certificación eléctrica / DCI</option>
+              <option>Instalación existente a revisar</option>
+              <option>No estoy seguro</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="f-msg">Comentario (opcional)</label>
+            <textarea id="f-msg" name="mensaje" placeholder="Cantidad de equipos, rangos, si ya tiene monitoreo…"></textarea>
+          </div>
+          <label class="consent">
+            <input id="f-ok" type="checkbox" name="consentimiento" required="">
+            <span>Acepto ser contactado por Inglop por este pedido. Texto de privacidad y consentimiento: [DATO FALTANTE] a revisión legal.</span>
+          </label>
+          <p class="form-note">Maqueta de formulario. Al publicar requiere backend, aviso de privacidad y evento GA4 <code>submit_evaluacion</code>.</p>
+          <button class="btn btn-primary btn-block" type="submit">Enviar solicitud</button>
+          <p class="form-msg" id="form-msg" role="status" hidden=""></p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <a class="brand" href="#inicio" aria-label="Inglop, inicio">
+        <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect x="1" y="1" width="30" height="30" rx="8" fill="#0d2038" stroke="rgba(53,214,245,.55)"></rect>
+          <path d="M5.5 18.5h5l3-8.5 4.5 15 3-9.5h6" stroke="#35d6f5" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+        </svg>
+        INGLOP
+      </a>
+      <p>Sistemas SCADA de monitoreo de temperatura, control de calidad en hemocentros, reparación de equipamiento médico y certificaciones eléctricas.</p>
+      <span class="footer-draft">BORRADOR NO PUBLICADO — REVISIÓN HUMANA REQUERIDA</span>
+    </div>
+    <div>
+      <h3>Secciones</h3>
+      <ul>
+        <li><a href="#soluciones">Soluciones</a></li>
+        <li><a href="#en-accion">En acción</a></li>
+        <li><a href="#arquitectura">Arquitectura</a></li>
+        <li><a href="#servicios">Servicios</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Contacto</h3>
+      <ul>
+        <li><a href="mailto:info@inglop.com.ar">info@inglop.com.ar</a></li>
+        <li><a href="tel:+541144722891">11-4472-2891</a></li>
+        <li><a href="https://wa.me/5491144722891" target="_blank" rel="noopener">WhatsApp</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Estado del documento</h3>
+      <p>Datos técnicos: Manual del Usuario MOD1TEC.</p>
+      <p>Manual del usuario: URL HTTPS y versión pendientes.</p>
+      <p style="color:var(--amber)">[DECISIÓN PENDIENTE: Estándar/Mini vs v1/v2]</p>
+      <p>No indexar. No publicar sin aprobación humana.</p>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <span>© 2026 Inglop. Todos los derechos reservados.</span>
+    <span>BORRADOR NO PUBLICADO — REVISIÓN HUMANA REQUERIDA</span>
+  </div>
+</footer>
+
+<script>
+  document.documentElement.classList.remove('no-js');
+  document.documentElement.classList.add('js');
+
+  document.querySelectorAll('[role="tablist"]').forEach(function (list) {
+    var tabs = Array.prototype.slice.call(list.querySelectorAll('[role="tab"]'));
+    function activate(tab, focus) {
+      tabs.forEach(function (t) {
+        var panel = document.getElementById(t.getAttribute('aria-controls'));
+        var on = t === tab;
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+        t.tabIndex = on ? 0 : -1;
+        if (panel) panel.hidden = !on;
+      });
+      if (focus) tab.focus();
+    }
+    tabs.forEach(function (tab, index) {
+      tab.addEventListener('click', function () { activate(tab); });
+      tab.addEventListener('keydown', function (e) {
+        var next = null;
+        if (e.key === 'ArrowRight') next = tabs[(index + 1) % tabs.length];
+        else if (e.key === 'ArrowLeft') next = tabs[(index - 1 + tabs.length) % tabs.length];
+        else if (e.key === 'Home') next = tabs[0];
+        else if (e.key === 'End') next = tabs[tabs.length - 1];
+        if (next) { e.preventDefault(); activate(next, true); }
+      });
+    });
+  });
+
+  var accItems = Array.prototype.slice.call(document.querySelectorAll('.acc-item'));
+  var isoLayers = Array.prototype.slice.call(document.querySelectorAll('.iso-layer'));
+
+  function setLayer(index) {
+    accItems.forEach(function (item, i) {
+      var on = i === index;
+      item.classList.toggle('is-active', on);
+      var btn = item.querySelector('.acc-btn');
+      var panel = item.querySelector('.acc-panel');
+      if (btn) btn.setAttribute('aria-expanded', on ? 'true' : 'false');
+      if (panel) panel.hidden = !on;
+    });
+    isoLayers.forEach(function (g, i) {
+      var on = i === index;
+      g.classList.toggle('is-active', on);
+      g.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+
+  accItems.forEach(function (item, i) {
+    var btn = item.querySelector('.acc-btn');
+    if (btn) btn.addEventListener('click', function () { setLayer(i); });
+  });
+  isoLayers.forEach(function (g, i) {
+    g.addEventListener('click', function () { setLayer(i); });
+    g.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setLayer(i); }
+    });
+  });
+
+  var menuBtn = document.getElementById('menuBtn');
+  var navLinks = document.getElementById('navLinks');
+  if (menuBtn && navLinks) {
+    menuBtn.addEventListener('click', function () {
+      var open = navLinks.classList.toggle('is-open');
+      menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      menuBtn.textContent = open ? 'Cerrar' : 'Menú';
+    });
+    navLinks.querySelectorAll('a').forEach(function (a) {
+      a.addEventListener('click', function () {
+        navLinks.classList.remove('is-open');
+        menuBtn.setAttribute('aria-expanded', 'false');
+        menuBtn.textContent = 'Menú';
+      });
+    });
+  }
+
+  var form = document.getElementById('eval-form');
+  var formMsg = document.getElementById('form-msg');
+  if (form && formMsg) {
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      formMsg.hidden = false;
+      formMsg.textContent = 'SIN BACKEND ACTIVO: no se envió ningún dato. Escriba a info@inglop.com.ar o use el botón de WhatsApp.';
+    });
+  }
+
+  /* ---------- FX: cursor celeste, tilt 3D, botones magnéticos, partículas y progreso ---------- */
+  (function () {
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var fine = !window.matchMedia('(pointer: coarse)').matches;
+
+    /* 1. Cursor: halo celeste + anillo con retardo + punto */
+    if (!reduce && fine) {
+      document.body.classList.add('has-pointer');
+      var glow = document.getElementById('cursorGlow');
+      var ring = document.getElementById('cursorRing');
+      var dot = document.getElementById('cursorDot');
+      var mx = window.innerWidth / 2, my = window.innerHeight / 2;
+      var rx = mx, ry = my;
+
+      document.addEventListener('pointermove', function (e) {
+        mx = e.clientX; my = e.clientY;
+        if (glow) glow.style.transform = 'translate3d(' + mx + 'px,' + my + 'px,0)';
+        if (dot) dot.style.transform = 'translate3d(' + mx + 'px,' + my + 'px,0)';
+        var hot = e.target && e.target.closest && e.target.closest('a, button, summary, .tab, .acc-btn, .fact, .svc-card, .sys-card, .arch-diagram');
+        document.body.classList.toggle('cursor-hot', !!hot);
+      }, { passive: true });
+
+      (function follow() {
+        rx += (mx - rx) * 0.16;
+        ry += (my - ry) * 0.16;
+        if (ring) ring.style.transform = 'translate3d(' + rx.toFixed(1) + 'px,' + ry.toFixed(1) + 'px,0)';
+        window.requestAnimationFrame(follow);
+      })();
+
+      document.addEventListener('mouseleave', function () { document.body.classList.remove('has-pointer'); });
+      document.addEventListener('mouseenter', function () { document.body.classList.add('has-pointer'); });
+    }
+
+    /* 2. Tilt 3D + brillo que sigue al puntero en tarjetas y diagrama */
+    if (!reduce && fine) {
+      var tilts = document.querySelectorAll('.sys-card, .fact, .svc-card, .arch-diagram, .tcard, .aud-card');
+      tilts.forEach(function (el) {
+        el.setAttribute('data-tilt', '');
+        if (!el.querySelector('.tilt-glare')) {
+          var g = document.createElement('div');
+          g.className = 'tilt-glare';
+          g.setAttribute('aria-hidden', 'true');
+          el.appendChild(g);
+        }
+        var max = el.classList.contains('arch-diagram') ? 10 : (el.classList.contains('aud-card') ? 15 : 16);
+        el.addEventListener('pointermove', function (e) {
+          var r = el.getBoundingClientRect();
+          var px = (e.clientX - r.left) / r.width;
+          var py = (e.clientY - r.top) / r.height;
+          var ry = (px - 0.5) * max * 2;
+          var rx = (py - 0.5) * -max * 2;
+          var tx = (px - 0.5) * 12;
+          var ty = (py - 0.5) * 9;
+          el.style.transform = 'perspective(760px) rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg) translate3d(' + tx.toFixed(1) + 'px,' + ty.toFixed(1) + 'px,26px) scale(1.035)';
+          el.classList.add('is-tilting');
+          el.style.setProperty('--gx', (px * 100).toFixed(1) + '%');
+          el.style.setProperty('--gy', (py * 100).toFixed(1) + '%');
+        });
+        el.addEventListener('pointerleave', function () {
+          el.style.transform = '';
+          el.classList.remove('is-tilting');
+        });
+      });
+
+      /* 3. Botones magnéticos */
+      document.querySelectorAll('.btn').forEach(function (b) {
+        b.addEventListener('pointermove', function (e) {
+          var r = b.getBoundingClientRect();
+          var x = (e.clientX - r.left - r.width / 2) / r.width;
+          var y = (e.clientY - r.top - r.height / 2) / r.height;
+          b.style.transform = 'translate3d(' + (x * 7).toFixed(1) + 'px,' + (y * 5).toFixed(1) + 'px,0)';
+        });
+        b.addEventListener('pointerleave', function () { b.style.transform = ''; });
+      });
+    }
+
+    /* 4. Barra de progreso de scroll */
+    var sp = document.getElementById('scrollProgress');
+    function updateProgress() {
+      if (!sp) return;
+      var max = document.documentElement.scrollHeight - window.innerHeight;
+      var p = max > 0 ? window.scrollY / max : 0;
+      sp.style.transform = 'scaleX(' + Math.max(0, Math.min(1, p)).toFixed(4) + ')';
+    }
+    window.addEventListener('scroll', updateProgress, { passive: true });
+    window.addEventListener('resize', updateProgress);
+    updateProgress();
+
+    /* 5. Red de partículas celestes en canvas, con atracción suave del puntero */
+    if (!reduce) {
+      var cv = document.getElementById('fxCanvas');
+      var ctx = cv && cv.getContext ? cv.getContext('2d') : null;
+      if (ctx) {
+        var w = 0, h = 0, dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+        var parts = [], mouse = { x: -9999, y: -9999 };
+        var count = window.innerWidth < 720 ? 26 : 54;
+
+        function resizeFx() {
+          w = cv.width = Math.floor(window.innerWidth * dpr);
+          h = cv.height = Math.floor(window.innerHeight * dpr);
+          cv.style.width = window.innerWidth + 'px';
+          cv.style.height = window.innerHeight + 'px';
+        }
+        function initFx() {
+          parts = [];
+          for (var i = 0; i < count; i++) {
+            parts.push({
+              x: Math.random() * w, y: Math.random() * h,
+              vx: (Math.random() - 0.5) * 0.22 * dpr,
+              vy: (Math.random() - 0.5) * 0.22 * dpr,
+              r: (Math.random() * 1.3 + 0.5) * dpr
+            });
+          }
+        }
+        resizeFx(); initFx();
+        window.addEventListener('resize', function () { resizeFx(); initFx(); });
+        window.addEventListener('pointermove', function (e) {
+          mouse.x = e.clientX * dpr; mouse.y = e.clientY * dpr;
+        }, { passive: true });
+
+        (function tick() {
+          ctx.clearRect(0, 0, w, h);
+          var pull = 160 * dpr, link = 96 * dpr;
+          for (var i = 0; i < parts.length; i++) {
+            var p = parts[i];
+            p.x += p.vx; p.y += p.vy;
+            if (p.x < 0 || p.x > w) p.vx *= -1;
+            if (p.y < 0 || p.y > h) p.vy *= -1;
+            var dx = mouse.x - p.x, dy = mouse.y - p.y;
+            var d = Math.sqrt(dx * dx + dy * dy);
+            if (d < pull && d > 0) {
+              var f = (1 - d / pull) * 0.4;
+              p.x += (dx / d) * f * 2.2;
+              p.y += (dy / d) * f * 2.2;
+            }
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            ctx.fillStyle = 'rgba(130,228,255,.5)';
+            ctx.fill();
+            for (var j = i + 1; j < parts.length; j++) {
+              var q = parts[j], ddx = p.x - q.x, ddy = p.y - q.y;
+              var dd = ddx * ddx + ddy * ddy;
+              if (dd < link * link) {
+                var a = (1 - Math.sqrt(dd) / link) * 0.18;
+                ctx.beginPath();
+                ctx.moveTo(p.x, p.y);
+                ctx.lineTo(q.x, q.y);
+                ctx.strokeStyle = 'rgba(53,180,255,' + a.toFixed(3) + ')';
+                ctx.lineWidth = dpr;
+                ctx.stroke();
+              }
+            }
+          }
+          window.requestAnimationFrame(tick);
+        })();
+      }
+    }
+  })();
+</script>
+
+
+</body></html>
