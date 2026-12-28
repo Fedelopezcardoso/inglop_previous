@@ -2,7 +2,7 @@
 
 Descargadas de http://inglop.com.ar/ el 2026-12-28. Se conservan los nombres originales del servidor.
 
-> Nota de fidelidad: el sitio usa "Estándar/Mini" mientras que LinkedIn usa "v1/v2". El mapeo de esta tabla es el del sitio (Estándar = mod1tec.png; Mini = MOD1TEC MINI.png). La nomenclatura oficial sigue pendiente de decisión.
+> Nota de fidelidad: el sitio usa "Estándar/Mini" mientras que LinkedIn usa "v1/v2". Nomenclatura oficial adoptada: MOD1TEC v1 (14 entradas; antes "Estándar" = mod1tec.png) y MOD1TEC v2 (con pantalla; antes "Mini" = MOD1TEC MINI.png).
 
 | Archivo | Descripción | Formato / tamaño | Bytes | SHA-256 | Origen |
 |---|---|---|---|---|---|
@@ -17,3 +17,9 @@ Descargadas de http://inglop.com.ar/ el 2026-12-28. Se conservan los nombres ori
 | `servicios/control de calidad.png` | Trabajo: control de calidad. Foto de laboratorio/trabajo de control de calidad (1570x1010). Tarjeta de servicio del sitio. | PNG. 1570×1010 px | 1.107.581 | `a6fd75cffdbe2e101f4045a983612b23e28cd3beae2a65765850e68c00c89bcc` | http://inglop.com.ar/images/control%20de%20calidad.png |
 | `servicios/reparacion.jpeg` | Trabajo: reparación. Foto de reparación de placa electrónica (640x417). Tarjeta de servicio del sitio. | JPEG. 640×417 px | 51.081 | `fdd0042b33da42464c557bc8bf51e6144af3b1c98d98663738e9a5b6126303c3` | http://inglop.com.ar/images/reparacion.jpeg |
 | `servicios/TELURIMETRO.jpg` | Trabajo: telurímetro / puesta a tierra. Foto de técnico con telurímetro (1500x1001). Tarjeta de certificaciones eléctricas del sitio. | JPEG. 1500×1001 px | 195.115 | `4e03512578620e6ce53d70a53f40fef5c020ae3c29e6dbca7c94382ffeab7711` | http://inglop.com.ar/images/TELURIMETRO.jpg |
+
+## Imágenes generadas con IA
+
+| Archivo | Descripción | Formato / tamaño | Origen |
+|---|---|---|---|
+| `clientes/clientes-banda.jpg` | Banda editorial de la sección Clientes: sensor de temperatura montado en pared de laboratorio. Ilustrativa, no representa una instalación real. | JPEG. 1536×801 px | Generada con IA (Pollinations / Sana) el 2026-12-28; recortada y ajustada para el sitio. Se muestra con la leyenda "Imagen ilustrativa · Generada con IA". |

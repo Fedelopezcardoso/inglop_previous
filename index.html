@@ -315,6 +315,11 @@
     .sol-num{font-size:.9rem}
     .sol-side{grid-column:1}
     .clients-note{margin:0;text-align:left;max-width:none}
+    .client-hero-media{aspect-ratio:4/3;min-height:300px}
+    .client-hero-media img{object-position:66% 50%}
+    .client-hero-media::before{background:linear-gradient(180deg,rgba(4,9,18,.18) 0%,rgba(4,9,18,.5) 46%,rgba(4,9,18,.93) 100%)}
+    .client-hero figcaption{padding:1.25rem 1.1rem}
+    .client-hero .ch-quote{max-width:none}
     .sim-shell{padding:1rem .85rem}
     .sim-panel{padding:1.1rem .95rem}
     .aud-grid{grid-template-columns:1fr}
@@ -392,6 +397,31 @@
   .client-logo img{height:56px;width:auto;max-width:190px;object-fit:contain;filter:grayscale(1) contrast(1.05) brightness(1.35);opacity:.75;transition:filter .3s ease,opacity .3s ease,transform .3s ease}
   .client-logo:hover img{filter:none;opacity:1;transform:scale(1.05)}
   .client-logo span{font-family:var(--mono);font-size:.55rem;letter-spacing:.12em;text-transform:uppercase;color:#8fa4bc}
+  .client-logo em{font-style:normal;font-family:var(--mono);font-size:.56rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--cyan);border:1px solid rgba(53,214,245,.3);background:rgba(53,214,245,.06);border-radius:99px;padding:.14rem .48rem;line-height:1.2;white-space:nowrap}
+
+  /* Clientes: banda editorial + fichas de antigüedad */
+  .client-hero{position:relative;margin:0 0 1.3rem;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:#071120;box-shadow:0 24px 70px rgba(0,0,0,.35)}
+  .client-hero-media{position:relative;aspect-ratio:16/7;min-height:250px;overflow:hidden}
+  .client-hero-media img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.9) contrast(1.03);transform:scale(1.02);transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
+  .client-hero:hover .client-hero-media img{transform:scale(1.06)}
+  .client-hero-media::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(4,9,18,.94) 0%,rgba(4,9,18,.6) 48%,rgba(4,9,18,.14) 100%),linear-gradient(0deg,rgba(4,9,18,.88) 0%,transparent 58%)}
+  .client-hero-media::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background-image:linear-gradient(rgba(53,214,245,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(53,214,245,.07) 1px,transparent 1px);background-size:46px 46px;-webkit-mask-image:linear-gradient(90deg,#000 0%,transparent 68%);mask-image:linear-gradient(90deg,#000 0%,transparent 68%)}
+  .client-hero figcaption{position:absolute;left:0;bottom:0;z-index:2;padding:1.8rem 1.9rem;max-width:660px}
+  .client-hero .ch-kicker{display:inline-flex;align-items:center;gap:.5rem;font-family:var(--mono);font-size:.56rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan);margin:0 0 .65rem}
+  .client-hero .ch-kicker::before{content:"";width:18px;height:1px;background:var(--cyan);flex:none}
+  .client-hero .ch-quote{margin:0;font-size:clamp(1.25rem,2.4vw,1.75rem);font-weight:800;letter-spacing:-.025em;line-height:1.18;color:#fff;max-width:24ch}
+  .client-hero .ch-meta{margin:.75rem 0 0;font-family:var(--mono);font-size:.58rem;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:#9fb3c9;line-height:1.55}
+  .client-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:.9rem}
+  .ccard{position:relative;overflow:hidden;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:1.15rem 1.2rem 1.25rem;display:flex;flex-direction:column;gap:.5rem;transition:border-color .25s ease,transform .25s ease,box-shadow .25s ease}
+  .ccard:hover{border-color:rgba(53,214,245,.42);transform:translateY(-3px);box-shadow:0 20px 55px rgba(0,0,0,.38),0 0 34px rgba(53,214,245,.08)}
+  .ccard-top{display:flex;align-items:center;justify-content:space-between;gap:.8rem;padding-bottom:.8rem;border-bottom:1px solid var(--line);min-height:58px}
+  .ccard-top img{height:40px;width:auto;max-width:132px;object-fit:contain;opacity:.95;transition:opacity .3s ease,transform .3s ease}
+  .ccard:hover .ccard-top img{opacity:1;transform:scale(1.04)}
+  .ccard-top span{font-family:var(--mono);font-size:.58rem;letter-spacing:.13em;text-transform:uppercase;color:#8fa4bc}
+  .ccard-years{display:flex;align-items:baseline;gap:.4rem;margin:.3rem 0 0;font-size:2.5rem;font-weight:800;letter-spacing:-.04em;line-height:1;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .ccard-years small{font-family:var(--mono);font-size:.6rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;-webkit-text-fill-color:var(--muted);color:var(--muted)}
+  .ccard-desc{font-size:.8rem;color:#aebfd2;line-height:1.55;margin:0}
+  .ccard-tag{align-self:flex-start;margin-top:.15rem;font-family:var(--mono);font-size:.54rem;letter-spacing:.1em;text-transform:uppercase;color:var(--green);border:1px solid rgba(53,208,127,.35);background:rgba(53,208,127,.07);border-radius:99px;padding:.17rem .5rem}
   .svc-card{padding:0;gap:0;overflow:hidden}
   .svc-media{margin:0;aspect-ratio:16/9;background:#0a1627;overflow:hidden}
   .svc-media img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.85);transition:transform .6s ease,filter .5s ease}
@@ -510,6 +540,7 @@
         <li><a href="#soluciones">Soluciones</a></li>
         <li><a href="#en-accion">En acción</a></li>
         <li><a href="#arquitectura">Arquitectura</a></li>
+        <li><a href="#clientes">Clientes</a></li>
         <li><a href="#servicios">Servicios</a></li>
         <li><a href="#faq">FAQ</a></li>
       </ul>
@@ -579,7 +610,7 @@
           <p class="fact-meta">Cada 4 h por defecto · configurable</p>
         </article>
       </div>
-      <p class="micro" style="margin-top:.8rem">Datos: Manual del Usuario MOD1TEC. [DECISIÓN PENDIENTE: Estándar/Mini vs v1/v2]</p>
+      <p class="micro" style="margin-top:.8rem">Datos: Manual del Usuario MOD1TEC. Nomenclatura de línea: MOD1TEC v1 y v2.</p>
     </div>
   </section>
 
@@ -587,11 +618,11 @@
     <div class="wrap clients-inner">
       <p class="clients-label">Clientes de referencia</p>
       <ul class="client-words" aria-label="Fuhesa, Fundosol y Censsa">
-        <li class="client-logo"><img src="assets/inglop/clientes/FUHESA.png" alt="Fuhesa" loading="lazy" width="392" height="285"><span>FUHESA</span></li>
-        <li class="client-logo"><img src="assets/inglop/clientes/FUNDOSOL.png" alt="Fundosol" loading="lazy" width="390" height="115"><span>FUNDOSOL</span></li>
-        <li class="client-logo"><img src="assets/inglop/clientes/CENSSA.png" alt="Censsa" loading="lazy" width="722" height="636"><span>CENSSA</span></li>
+        <li class="client-logo"><img src="assets/inglop/clientes/FUHESA.png" alt="Fuhesa" loading="lazy" width="392" height="285"><span>FUHESA</span><em>9 años</em></li>
+        <li class="client-logo"><img src="assets/inglop/clientes/FUNDOSOL.png" alt="Fundosol" loading="lazy" width="390" height="115"><span>FUNDOSOL</span><em>12 años</em></li>
+        <li class="client-logo"><img src="assets/inglop/clientes/CENSSA.png" alt="Censsa" loading="lazy" width="722" height="636"><span>CENSSA</span><em>6 años</em></li>
       </ul>
-      <p class="clients-note">Nacionales e internacionales. Nombres según sitio vigente; uso de marca sujeto a autorización escrita.</p>
+      <p class="clients-note">Clientes conformes con nuestro servicio. Uso de nombre y logo sujeto a autorización escrita.</p>
     </div>
   </section>
 
@@ -612,8 +643,8 @@
               <span class="tag">Hemocentros</span>
               <span class="tag">ANMAT / AABB</span>
               <span class="tag">WIN TR + SQL local</span>
+              <span class="tag green">MOD1TEC v1 y v2</span>
             </div>
-            <span class="pending-note">[DECISIÓN PENDIENTE: Estándar/Mini vs v1/v2]</span>
           </div>
           <div class="sol-side">
             <p>Incluye alarmas configurables, historial exportable y acceso remoto por VPN. Sin nube pública.</p>
@@ -649,7 +680,7 @@
             </div>
           </div>
           <div class="sol-side">
-            <p>Alcance documental y formato del certificado: [DATO FALTANTE].</p>
+            <p>Alcance documental y formato del certificado: a definir en la evaluación.</p>
             <a href="#contacto">Consultar alcance →</a>
           </div>
         </article>
@@ -662,23 +693,23 @@
       <div class="section-head reveal">
         <p class="eyebrow">Equipamiento</p>
         <h2 id="eq-title">MOD1TEC, <span class="grad">en hierro</span>.</h2>
-        <p>Los equipos del catálogo vigente y una instalación real. [DECISIÓN PENDIENTE: Estándar/Mini vs v1/v2]</p>
+        <p>Los equipos de la línea vigente, MOD1TEC v1 y v2, y una instalación real.</p>
       </div>
       <div class="eq-grid">
         <article class="eq-card is-light reveal">
           <figure class="eq-media"><img src="assets/inglop/mod1tec/mod1tec.png" alt="Concentrador MOD1TEC de 14 entradas" loading="lazy" width="397" height="472"></figure>
           <div class="eq-body">
-            <span class="svc-tag">Estándar · 14 entradas</span>
-            <h3>MOD1TEC 14 entradas</h3>
+            <span class="svc-tag">v1 · 14 entradas</span>
+            <h3>MOD1TEC v1 · 14 entradas</h3>
             <p>Entradas 1-12 para sondas Tipo A y 13-14 para Tipo B. Imagen del sitio.</p>
           </div>
         </article>
         <article class="eq-card reveal">
-          <figure class="eq-media"><img src="assets/inglop/mod1tec/MOD1TEC%20MINI.png" alt="Concentrador MOD1TEC Mini con pantalla" loading="lazy" width="1920" height="1480"></figure>
+          <figure class="eq-media"><img src="assets/inglop/mod1tec/MOD1TEC%20MINI.png" alt="Concentrador MOD1TEC v2 con pantalla" loading="lazy" width="1920" height="1480"></figure>
           <div class="eq-body">
-            <span class="svc-tag">Mini</span>
-            <h3>MOD1TEC Mini</h3>
-            <p>Concentrador con pantalla. Ficha técnica y alcance: [DATO FALTANTE].</p>
+            <span class="svc-tag">v2</span>
+            <h3>MOD1TEC v2</h3>
+            <p>Concentrador con pantalla. Consultar disponibilidad y alcance.</p>
           </div>
         </article>
         <article class="eq-card is-photo reveal">
@@ -933,7 +964,7 @@
             <article class="aud-card">
               <span class="aud-kicker">Eléctrico</span>
               <h3>Puesta a tierra y DCI</h3>
-              <p>Medición de puesta a tierra y certificados para medidor (DCI). Alcance documental y formato del certificado: [DATO FALTANTE].</p>
+              <p>Medición de puesta a tierra y certificados para medidor (DCI). El alcance documental y el formato del certificado se definen en la evaluación.</p>
             </article>
             <article class="aud-card">
               <span class="aud-kicker">Límites</span>
@@ -1141,30 +1172,46 @@
     </div>
   </section>
 
-  <section class="section section--alt" id="testimonios" aria-labelledby="test-title">
+  <section class="section section--alt" id="clientes" aria-labelledby="cli-title">
     <div class="wrap">
       <div class="section-head reveal">
-        <p class="eyebrow">Testimonios</p>
-        <h2 id="test-title">Evidencia de clientes, pendiente de autorización.</h2>
-        <p>No publicamos citas sin aprobación escrita. Espacios reservados para testimonios verificados.</p>
+        <p class="eyebrow">Clientes</p>
+        <h2 id="cli-title">Relaciones que se miden <span class="grad">en años</span>.</h2>
+        <p>Fundosol lleva 12 años con nosotros, Fuhesa unos 9 y Censsa 6. Tres instituciones que siguen eligiendo nuestro servicio y lo recomiendan.</p>
       </div>
-      <div class="testimonials">
-        <article class="tcard reveal">
-          <p class="q" aria-hidden="true">“</p>
-          <p class="tplaceholder">[FALTA DE DATO: testimonio aprobado de cliente]</p>
-          <p class="tfoot">[FALTA DE DATO: nombre, rol e institución]<br>Uso de nombre y logo sujeto a autorización escrita.</p>
+
+      <figure class="client-hero reveal">
+        <div class="client-hero-media">
+          <img src="assets/inglop/clientes/clientes-banda.jpg" alt="Sensor de temperatura montado en pared de laboratorio, imagen ilustrativa generada con IA" loading="lazy" width="1536" height="801">
+        </div>
+        <figcaption>
+          <p class="ch-kicker">Imagen ilustrativa · Generada con IA</p>
+          <p class="ch-quote">La confianza no se promete: se mide en años.</p>
+          <p class="ch-meta">12 años con Fundosol · 9 con Fuhesa · 6 con Censsa</p>
+        </figcaption>
+      </figure>
+
+      <div class="client-cards">
+        <article class="ccard reveal">
+          <div class="ccard-top"><img src="assets/inglop/clientes/FUNDOSOL.png" alt="Fundosol" loading="lazy" width="390" height="115"><span>FUNDOSOL</span></div>
+          <p class="ccard-years">12<small>años con nosotros</small></p>
+          <p class="ccard-desc">Una relación de más de una década: confía en nuestro servicio y sigue contando con nosotros.</p>
+          <span class="ccard-tag">Cliente activo</span>
         </article>
-        <article class="tcard reveal">
-          <p class="q" aria-hidden="true">“</p>
-          <p class="tplaceholder">[FALTA DE DATO: testimonio aprobado de cliente]</p>
-          <p class="tfoot">[FALTA DE DATO: nombre, rol e institución]<br>Uso de nombre y logo sujeto a autorización escrita.</p>
+        <article class="ccard reveal">
+          <div class="ccard-top"><img src="assets/inglop/clientes/FUHESA.png" alt="Fuhesa" loading="lazy" width="392" height="285"><span>FUHESA</span></div>
+          <p class="ccard-years">9<small>años con nosotros</small></p>
+          <p class="ccard-desc">Nueve años de trabajo conjunto y un vínculo que se renueva con cada servicio.</p>
+          <span class="ccard-tag">Cliente activo</span>
         </article>
-        <article class="tcard reveal">
-          <p class="q" aria-hidden="true">“</p>
-          <p class="tplaceholder">[FALTA DE DATO: testimonio aprobado de cliente]</p>
-          <p class="tfoot">[FALTA DE DATO: nombre, rol e institución]<br>Uso de nombre y logo sujeto a autorización escrita.</p>
+        <article class="ccard reveal">
+          <div class="ccard-top"><img src="assets/inglop/clientes/CENSSA.png" alt="Censsa" loading="lazy" width="722" height="636"><span>CENSSA</span></div>
+          <p class="ccard-years">6<small>años con nosotros</small></p>
+          <p class="ccard-desc">Seis años eligiéndonos: está conforme con el servicio que le brindamos.</p>
+          <span class="ccard-tag">Cliente activo</span>
         </article>
       </div>
+      <p class="micro" style="margin-top:1rem">Antigüedad y conformidad informadas por Inglop. Uso de nombre y logo sujeto a autorización escrita.</p>
     </div>
   </section>
 
@@ -1242,7 +1289,7 @@
         </details>
         <details>
           <summary>¿Cómo se valida un reporte con QR?</summary>
-          <p>El reporte impreso incluye la fecha y hora de creación y un QR con exactamente ese dato. El digital BMP agrega la hora y fecha de guardado. Es válido solo si <strong>los tres datos coinciden</strong>. Exportación PDF/XMF disponible desde reportes gráficos; si el PDF lleva QR: [DATO FALTANTE].</p>
+          <p>El reporte impreso incluye la fecha y hora de creación y un QR con exactamente ese dato. El digital BMP agrega la hora y fecha de guardado. Es válido solo si <strong>los tres datos coinciden</strong>. Exportación PDF/XMF disponible desde reportes gráficos.</p>
         </details>
         <details>
           <summary>¿El sistema está certificado por ANMAT?</summary>
@@ -1250,7 +1297,7 @@
         </details>
         <details>
           <summary>¿Qué cubren la certificación DCI y las reparaciones?</summary>
-          <p>Se realizan <strong>medición de puesta a tierra y certificados para medidor (DCI)</strong>, y reparación de <strong>centrífugas, centrífugas refrigeradas, pipetas, micropipetas y balanzas</strong>. El alcance documental del certificado y los plazos de reparación: [DATO FALTANTE].</p>
+          <p>Se realizan <strong>medición de puesta a tierra y certificados para medidor (DCI)</strong>, y reparación de <strong>centrífugas, centrífugas refrigeradas, pipetas, micropipetas y balanzas</strong>. El alcance documental del certificado y los plazos de reparación se coordinan en la evaluación.</p>
         </details>
       </div>
     </div>
@@ -1325,7 +1372,7 @@
           </div>
           <label class="consent">
             <input id="f-ok" type="checkbox" name="consentimiento" required>
-            <span>Acepto ser contactado por Inglop por este pedido. Texto de privacidad y consentimiento: [DATO FALTANTE] a revisión legal.</span>
+            <span>Acepto ser contactado por Inglop por este pedido.</span>
           </label>
           <p class="form-note">Maqueta de formulario. Al publicar requiere backend, aviso de privacidad y evento GA4 <code>submit_evaluacion</code>.</p>
           <button class="btn btn-primary btn-block" type="submit">Enviar solicitud</button>
@@ -1351,6 +1398,7 @@
         <li><a href="#soluciones">Soluciones</a></li>
         <li><a href="#en-accion">En acción</a></li>
         <li><a href="#arquitectura">Arquitectura</a></li>
+        <li><a href="#clientes">Clientes</a></li>
         <li><a href="#servicios">Servicios</a></li>
         <li><a href="#faq">FAQ</a></li>
       </ul>
@@ -1367,7 +1415,7 @@
       <h3>Estado del documento</h3>
       <p>Datos técnicos: Manual del Usuario MOD1TEC.</p>
       <p>Manual del usuario: URL HTTPS y versión pendientes.</p>
-      <p style="color:var(--amber)">[DECISIÓN PENDIENTE: Estándar/Mini vs v1/v2]</p>
+      <p>Nomenclatura de línea: MOD1TEC v1 y v2.</p>
       <p>No indexar. No publicar sin aprobación humana.</p>
     </div>
   </div>
