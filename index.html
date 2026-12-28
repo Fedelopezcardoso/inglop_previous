@@ -1,4 +1,6 @@
-<html lang="es-AR" class="js"><head>
+<!DOCTYPE html>
+<html lang="es-AR" class="no-js">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
@@ -379,6 +381,31 @@
 
   .scroll-progress{position:absolute;left:0;bottom:-1px;height:2px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:var(--grad);box-shadow:0 0 14px rgba(53,214,245,.85);pointer-events:none}
 
+  /* ---------- Imágenes reales del sitio ---------- */
+  .brand-img{height:46px;width:auto;display:block;filter:drop-shadow(0 0 14px rgba(53,214,245,.25))}
+  .site-footer .brand-img{height:52px}
+  .client-words li.client-logo{display:flex;flex-direction:column;align-items:center;gap:.25rem;font-size:inherit;letter-spacing:0;font-weight:600;opacity:1}
+  .client-logo img{height:56px;width:auto;max-width:190px;object-fit:contain;filter:grayscale(1) contrast(1.05) brightness(1.35);opacity:.75;transition:filter .3s ease,opacity .3s ease,transform .3s ease}
+  .client-logo:hover img{filter:none;opacity:1;transform:scale(1.05)}
+  .client-logo span{font-family:var(--mono);font-size:.55rem;letter-spacing:.12em;text-transform:uppercase;color:#8fa4bc}
+  .svc-card{padding:0;gap:0;overflow:hidden}
+  .svc-media{margin:0;aspect-ratio:16/9;background:#0a1627;overflow:hidden}
+  .svc-media img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.85);transition:transform .6s ease,filter .5s ease}
+  .svc-card:hover .svc-media img{transform:scale(1.07);filter:saturate(1)}
+  .svc-body{padding:1rem 1.1rem 1.15rem;display:flex;flex-direction:column;gap:.55rem}
+  .eq-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:.9rem}
+  .eq-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;position:relative;transition:border-color .25s ease,box-shadow .25s ease}
+  .eq-card:hover{border-color:rgba(53,214,245,.4);box-shadow:0 20px 55px rgba(0,0,0,.38),0 0 34px rgba(53,214,245,.08)}
+  .eq-media{margin:0;aspect-ratio:4/3;background:#0a1627;display:flex;align-items:center;justify-content:center;overflow:hidden;border-bottom:1px solid var(--line)}
+  .eq-media img{width:100%;height:100%;object-fit:contain;display:block;padding:.7rem;transition:transform .6s ease}
+  .eq-card.is-light .eq-media{background:linear-gradient(160deg,#eef4f8,#dce8f0)}
+  .eq-card.is-photo .eq-media img{object-fit:cover;padding:0}
+  .eq-card:hover .eq-media img{transform:scale(1.045)}
+  .eq-body{padding:1.05rem 1.1rem 1.2rem;display:flex;flex-direction:column;gap:.5rem}
+  .eq-body h3{font-size:1.05rem;margin:0}
+  .eq-body .svc-tag{font-family:var(--mono);font-size:.56rem;letter-spacing:.1em;text-transform:uppercase;color:var(--cyan)}
+  .eq-body p{font-size:.78rem;color:#aebfd2;margin:0;line-height:1.55}
+
   @media (pointer:coarse){.cursor-glow,.cursor-ring,.cursor-dot{display:none}}
   @media (prefers-reduced-motion:reduce){
     .cursor-glow,.cursor-ring,.cursor-dot{display:none}
@@ -394,13 +421,13 @@
   }
 </style>
 </head>
-<body class="has-pointer">
+<body>
 <a class="skip" href="#main">Saltar al contenido</a>
 
-<canvas id="fxCanvas" aria-hidden="true" width="2880" height="814" style="width: 1920px; height: 543px;"></canvas>
-<div class="cursor-glow" id="cursorGlow" aria-hidden="true" style="transform: translate3d(312px, 538px, 0px);"></div>
-<div class="cursor-ring" id="cursorRing" aria-hidden="true" style="transform: translate3d(312px, 538px, 0px);"></div>
-<div class="cursor-dot" id="cursorDot" aria-hidden="true" style="transform: translate3d(312px, 538px, 0px);"></div>
+<canvas id="fxCanvas" aria-hidden="true"></canvas>
+<div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+<div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+<div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
 
 <div class="topbar">
   <div class="draft-banner" role="status">
@@ -410,11 +437,7 @@
   <header class="nav">
     <div class="wrap nav-inner">
       <a class="brand" href="#inicio" aria-label="Inglop, inicio">
-        <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
-          <rect x="1" y="1" width="30" height="30" rx="8" fill="#0d2038" stroke="rgba(53,214,245,.55)"></rect>
-          <path d="M5.5 18.5h5l3-8.5 4.5 15 3-9.5h6" stroke="#35d6f5" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
-        </svg>
-        INGLOP
+        <img class="brand-img" src="assets/inglop/logo/INGLOPPNGblanco.png" alt="Inglop" width="270" height="239">
       </a>
       <ul class="nav-links" id="navLinks">
         <li><a href="#soluciones">Soluciones</a></li>
@@ -427,7 +450,7 @@
         <a class="btn btn-primary btn-sm" href="#contacto">Solicitar evaluación</a>
         <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="navLinks">Menú</button>
       </div>
-      <span class="scroll-progress" id="scrollProgress" aria-hidden="true" style="transform: scaleX(0.9687);"></span>
+      <span class="scroll-progress" id="scrollProgress" aria-hidden="true"></span>
     </div>
   </header>
 </div>
@@ -448,7 +471,7 @@
         </div>
         <p class="hero-note">Especificaciones según Manual del Usuario MOD1TEC. Borrador no publicado.</p>
       </div>
-      <div class="sys-card" aria-label="Esquema ilustrativo de la cadena de medición MOD1TEC" data-tilt="" style="--gx: 25.8%; --gy: 55.1%;">
+      <div class="sys-card" aria-label="Esquema ilustrativo de la cadena de medición MOD1TEC">
         <div class="sys-head"><span class="dot" aria-hidden="true"></span> Esquema del sistema <span class="tag">ilustrativo</span></div>
         <ol class="sys-chain">
           <li><span class="num">01</span><div><strong>Sonda Tipo A / B</strong><small>Mide la temperatura del equipo</small></div><em class="chip green">Mide</em></li>
@@ -457,37 +480,37 @@
           <li><span class="num">04</span><div><strong>SQL local + VPN</strong><small>Histórico en la PC; remoto por VPN</small></div><em class="chip">Trazabilidad</em></li>
         </ol>
         <div class="sys-foot"><span><b>WIN TR</b></span><span><b>TOKEN USB</b></span><span><b>SQL local</b></span><span><b>VPN</b></span></div>
-      <div class="tilt-glare" aria-hidden="true"></div></div>
+      </div>
     </div>
   </section>
 
   <section class="facts" aria-label="Datos verificados del sistema">
     <div class="wrap">
       <div class="facts-grid">
-        <article class="fact reveal" data-tilt="" style="--gx: 98.6%; --gy: 54.7%;">
+        <article class="fact reveal">
           <p class="fact-label">Sondas</p>
           <p class="fact-value">Tipo A / Tipo B</p>
           <p class="fact-desc">Tipo A: -45 a +70 °C. Tipo B: -120 a +100 °C.</p>
           <p class="fact-meta">Error total ±0,5 °C + 1 díg. / ±1 °C · acero y bronce</p>
-        <div class="tilt-glare" aria-hidden="true"></div></article>
-        <article class="fact reveal" data-tilt="" style="--gx: 39.1%; --gy: 37.6%;">
+        </article>
+        <article class="fact reveal">
           <p class="fact-label">Capacidad</p>
           <p class="fact-value">14 pts por concentrador</p>
           <p class="fact-desc">Hasta 3.500 puntos de medición por sistema.</p>
           <p class="fact-meta">Entradas 1-12 Tipo A · 13-14 Tipo B</p>
-        <div class="tilt-glare" aria-hidden="true"></div></article>
-        <article class="fact reveal" data-tilt="" style="--gx: 9.0%; --gy: 53.9%;">
+        </article>
+        <article class="fact reveal">
           <p class="fact-label">Datos</p>
           <p class="fact-value">SQL local + VPN</p>
           <p class="fact-desc">Sin nube pública. El histórico vive en la PC del panel.</p>
           <p class="fact-meta">Movible a servidor, FTP o VPN</p>
-        <div class="tilt-glare" aria-hidden="true"></div></article>
-        <article class="fact reveal" data-tilt="">
+        </article>
+        <article class="fact reveal">
           <p class="fact-label">Evidencia</p>
           <p class="fact-value">Reportes con QR</p>
           <p class="fact-desc">Fecha, hora y QR verificables en papel y digital.</p>
           <p class="fact-meta">Cada 4 h por defecto · configurable</p>
-        <div class="tilt-glare" aria-hidden="true"></div></article>
+        </article>
       </div>
       <p class="micro" style="margin-top:.8rem">Datos: Manual del Usuario MOD1TEC. [DECISIÓN PENDIENTE: Estándar/Mini vs v1/v2]</p>
     </div>
@@ -496,10 +519,10 @@
   <section class="clients-strip" aria-label="Clientes de referencia">
     <div class="wrap clients-inner">
       <p class="clients-label">Clientes de referencia</p>
-      <ul class="client-words">
-        <li>FUHESA</li>
-        <li>FUNDOSOL</li>
-        <li>CENSSA</li>
+      <ul class="client-words" aria-label="Fuhesa, Fundosol y Censsa">
+        <li class="client-logo"><img src="assets/inglop/clientes/FUHESA.png" alt="Fuhesa" loading="lazy" width="392" height="285"><span>FUHESA</span></li>
+        <li class="client-logo"><img src="assets/inglop/clientes/FUNDOSOL.png" alt="Fundosol" loading="lazy" width="390" height="115"><span>FUNDOSOL</span></li>
+        <li class="client-logo"><img src="assets/inglop/clientes/CENSSA.png" alt="Censsa" loading="lazy" width="722" height="636"><span>CENSSA</span></li>
       </ul>
       <p class="clients-note">Nacionales e internacionales. Nombres según sitio vigente; uso de marca sujeto a autorización escrita.</p>
     </div>
@@ -567,6 +590,42 @@
     </div>
   </section>
 
+  <section class="section" id="equipos" aria-labelledby="eq-title">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">Equipamiento</p>
+        <h2 id="eq-title">MOD1TEC, <span class="grad">en hierro</span>.</h2>
+        <p>Los equipos del catálogo vigente y una instalación real. [DECISIÓN PENDIENTE: Estándar/Mini vs v1/v2]</p>
+      </div>
+      <div class="eq-grid">
+        <article class="eq-card is-light reveal">
+          <figure class="eq-media"><img src="assets/inglop/mod1tec/mod1tec.png" alt="Concentrador MOD1TEC de 14 entradas" loading="lazy" width="397" height="472"></figure>
+          <div class="eq-body">
+            <span class="svc-tag">Estándar · 14 entradas</span>
+            <h3>MOD1TEC 14 entradas</h3>
+            <p>Entradas 1-12 para sondas Tipo A y 13-14 para Tipo B. Imagen del sitio.</p>
+          </div>
+        </article>
+        <article class="eq-card reveal">
+          <figure class="eq-media"><img src="assets/inglop/mod1tec/MOD1TEC%20MINI.png" alt="Concentrador MOD1TEC Mini con pantalla" loading="lazy" width="1920" height="1480"></figure>
+          <div class="eq-body">
+            <span class="svc-tag">Mini</span>
+            <h3>MOD1TEC Mini</h3>
+            <p>Concentrador con pantalla. Ficha técnica y alcance: [DATO FALTANTE].</p>
+          </div>
+        </article>
+        <article class="eq-card is-photo reveal">
+          <figure class="eq-media"><img src="assets/inglop/mod1tec/mod1tec%20install.webp" alt="MOD1TEC instalado en pared" loading="lazy" width="1774" height="1128"></figure>
+          <div class="eq-body">
+            <span class="svc-tag">Instalación</span>
+            <h3>Instalación en pared</h3>
+            <p>Gabinete MOD1TEC montado en pared. Imagen del sitio.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
   <section class="section section--alt" id="en-accion" aria-labelledby="sim-title">
     <div class="wrap">
       <div class="section-head reveal">
@@ -618,7 +677,7 @@
           </div>
         </div>
 
-        <div class="sim-panel tone-violet" id="sim-low" role="tabpanel" aria-labelledby="simtab-low" hidden="">
+        <div class="sim-panel tone-violet" id="sim-low" role="tabpanel" aria-labelledby="simtab-low" hidden>
           <div class="sim-col">
             <div class="col-head"><b>01</b> Sonda / Equipo</div>
             <p class="sim-equip">Heladera de hemocomponentes</p>
@@ -648,7 +707,7 @@
           </div>
         </div>
 
-        <div class="sim-panel tone-amber" id="sim-loss" role="tabpanel" aria-labelledby="simtab-loss" hidden="">
+        <div class="sim-panel tone-amber" id="sim-loss" role="tabpanel" aria-labelledby="simtab-loss" hidden>
           <div class="sim-col">
             <div class="col-head"><b>01</b> Sonda / Equipo</div>
             <p class="sim-equip">Concentrador 1</p>
@@ -679,7 +738,7 @@
           </div>
         </div>
 
-        <div class="sim-panel tone-red" id="sim-sensor" role="tabpanel" aria-labelledby="simtab-sensor" hidden="">
+        <div class="sim-panel tone-red" id="sim-sensor" role="tabpanel" aria-labelledby="simtab-sensor" hidden>
           <div class="sim-col">
             <div class="col-head"><b>01</b> Sonda / Equipo</div>
             <p class="sim-equip">Punto de medición</p>
@@ -709,7 +768,7 @@
           </div>
         </div>
 
-        <div class="sim-panel tone-red" id="sim-token" role="tabpanel" aria-labelledby="simtab-token" hidden="">
+        <div class="sim-panel tone-red" id="sim-token" role="tabpanel" aria-labelledby="simtab-token" hidden>
           <div class="sim-col">
             <div class="col-head"><b>01</b> Sonda / Equipo</div>
             <p class="sim-equip">PC del panel</p>
@@ -759,61 +818,61 @@
         <div class="aud-panel" id="aud-cal" role="tabpanel" aria-labelledby="audtab-cal">
           <p class="aud-lead">Para el día a día del laboratorio: qué se lee, qué se ve en pantalla y qué evidencia queda.</p>
           <div class="aud-grid">
-            <article class="aud-card" data-tilt="" style="--gx: 54.0%; --gy: 74.3%;">
+            <article class="aud-card">
               <span class="aud-kicker">Control diario</span>
               <h3>Una pantalla por concentrador y cuarto</h3>
               <p>Los puntos se ordenan por concentrador y por el cuarto donde está cada equipo. Cada punto muestra nombre, valor y estado.</p>
-            <div class="tilt-glare" aria-hidden="true"></div></article>
-            <article class="aud-card" data-tilt="">
+            </article>
+            <article class="aud-card">
               <span class="aud-kicker">Lectura WIN TR</span>
               <h3>Máxima con mail, mínima solo visual</h3>
               <p>La alarma de máxima, si está habilitada, suena y envía mail tras RETR ALARM SEG. El aviso de mínima cambia el fondo a violeta y no notifica.</p>
-            <div class="tilt-glare" aria-hidden="true"></div></article>
-            <article class="aud-card" data-tilt="" style="--gx: 55.9%; --gy: 56.9%;">
+            </article>
+            <article class="aud-card">
               <span class="aud-kicker">Reporte</span>
               <h3>QR y fecha/hora verificables</h3>
               <p>El impreso incluye fecha y hora de creación y un QR con el mismo dato. El digital BMP agrega la hora de guardado; los tres deben coincidir.</p>
-            <div class="tilt-glare" aria-hidden="true"></div></article>
-            <article class="aud-card" data-tilt="">
+            </article>
+            <article class="aud-card">
               <span class="aud-kicker">Historial</span>
               <h3>Alertas e histórico exportable</h3>
               <p>El historial de alarmas se exporta a Excel o texto. Los reportes gráficos admiten zoom y exportación a Excel, PDF o XMF.</p>
-            <div class="tilt-glare" aria-hidden="true"></div></article>
+            </article>
           </div>
         </div>
-        <div class="aud-panel" id="aud-dir" role="tabpanel" aria-labelledby="audtab-dir" hidden="">
+        <div class="aud-panel" id="aud-dir" role="tabpanel" aria-labelledby="audtab-dir" hidden>
           <p class="aud-lead">Para la dirección técnica y la auditoría: dónde viven los datos, cómo se accede y qué se puede demostrar.</p>
           <div class="aud-grid">
-            <article class="aud-card" data-tilt="">
+            <article class="aud-card">
               <span class="aud-kicker">Trazabilidad</span>
               <h3>Base SQL local</h3>
               <p>Registro continuo con fecha y hora exactas; guarda una fila solo cuando el valor cambia. La base vive en la PC donde corre WIN TR.</p>
-            <div class="tilt-glare" aria-hidden="true"></div></article>
-            <article class="aud-card" data-tilt="">
+            </article>
+            <article class="aud-card">
               <span class="aud-kicker">Respaldo y ubicación</span>
               <h3>Local, servidor, FTP o VPN</h3>
               <p>La tabla de históricos puede moverse a un servidor, FTP o VPN. La política de respaldo se define con el servicio técnico.</p>
-            <div class="tilt-glare" aria-hidden="true"></div></article>
-            <article class="aud-card" data-tilt="">
+            </article>
+            <article class="aud-card">
               <span class="aud-kicker">Acceso remoto</span>
               <h3>VPN, no nube pública</h3>
               <p>El monitoreo remoto se hace por VPN a la red del panel. No hay nube pública gestionada por Inglop.</p>
-            <div class="tilt-glare" aria-hidden="true"></div></article>
-            <article class="aud-card" data-tilt="">
+            </article>
+            <article class="aud-card">
               <span class="aud-kicker">Cumplimiento</span>
               <h3>Control según ANMAT / AABB</h3>
               <p>El control de calidad en hemocentros se realiza según normas ANMAT/AABB. Eso no equivale a certificación del organismo.</p>
-            <div class="tilt-glare" aria-hidden="true"></div></article>
-            <article class="aud-card" data-tilt="">
+            </article>
+            <article class="aud-card">
               <span class="aud-kicker">Eléctrico</span>
               <h3>Puesta a tierra y DCI</h3>
               <p>Medición de puesta a tierra y certificados para medidor (DCI). Alcance documental y formato del certificado: [DATO FALTANTE].</p>
-            <div class="tilt-glare" aria-hidden="true"></div></article>
-            <article class="aud-card" data-tilt="">
+            </article>
+            <article class="aud-card">
               <span class="aud-kicker">Límites</span>
               <h3>Lo que no afirmamos</h3>
               <p>Sin API, sin analíticas predictivas, sin nube pública, sin certificación ANMAT/AABB propia. Los rangos son los de cada sonda, no -150 °C.</p>
-            <div class="tilt-glare" aria-hidden="true"></div></article>
+            </article>
           </div>
         </div>
       </div>
@@ -846,7 +905,7 @@
             <h3 style="margin:0"><button class="acc-btn" type="button" aria-expanded="false" aria-controls="arch-panel-1">
               <span class="acc-num">CAPA 02</span><span>Control y Licencia</span><span class="plus" aria-hidden="true">+</span>
             </button></h3>
-            <div class="acc-panel" id="arch-panel-1" hidden="">
+            <div class="acc-panel" id="arch-panel-1" hidden>
               <p>Software WIN TR en una PC Windows 7 o superior, con TOKEN USB obligatorio.</p>
               <ul>
                 <li>Si el TOKEN se desconecta, el programa se cierra a los 30 minutos.</li>
@@ -859,7 +918,7 @@
             <h3 style="margin:0"><button class="acc-btn" type="button" aria-expanded="false" aria-controls="arch-panel-2">
               <span class="acc-num">CAPA 03</span><span>Datos y Trazabilidad</span><span class="plus" aria-hidden="true">+</span>
             </button></h3>
-            <div class="acc-panel" id="arch-panel-2" hidden="">
+            <div class="acc-panel" id="arch-panel-2" hidden>
               <p>Base SQL local en la PC del panel, con históricos movibles a servidor, FTP o VPN.</p>
               <ul>
                 <li>Reportes automáticos cada 4 h por defecto (configurable) y reportes con QR.</li>
@@ -870,41 +929,41 @@
           </article>
         </div>
 
-        <div class="arch-diagram" data-tilt="" style="--gx: 24.8%; --gy: 48.5%;">
+        <div class="arch-diagram">
           <svg viewBox="0 0 560 520" role="img" aria-labelledby="iso-title iso-desc">
             <title id="iso-title">Diagrama de tres capas del sistema MOD1TEC</title>
             <desc id="iso-desc">Capa 01 Campo: sondas y concentradores. Capa 02 Control y licencia: WIN TR y TOKEN USB. Capa 03 Datos y trazabilidad: SQL local, VPN y reportes con QR.</desc>
-            <line x1="280" y1="18" x2="280" y2="486" stroke="rgba(255,255,255,.08)" stroke-dasharray="3 7"></line>
+            <line x1="280" y1="18" x2="280" y2="486" stroke="rgba(255,255,255,.08)" stroke-dasharray="3 7"/>
             <g class="iso-layer is-active" data-layer="0" transform="translate(0,30)" role="button" tabindex="0" aria-label="Capa 01 Campo: sondas y concentradores">
-              <path class="face-side" d="M130 50 L280 100 L280 132 L130 82 Z"></path>
-              <path class="face-side" d="M430 50 L280 100 L280 132 L430 82 Z"></path>
-              <path class="face-top" d="M280 0 L430 50 L280 100 L130 50 Z"></path>
-              <circle cx="280" cy="16" r="3" fill="#35d6f5"></circle>
+              <path class="face-side" d="M130 50 L280 100 L280 132 L130 82 Z"/>
+              <path class="face-side" d="M430 50 L280 100 L280 132 L430 82 Z"/>
+              <path class="face-top" d="M280 0 L430 50 L280 100 L130 50 Z"/>
+              <circle cx="280" cy="16" r="3" fill="#35d6f5"/>
               <text x="280" y="43" text-anchor="middle" class="iso-num">CAPA 01</text>
               <text x="280" y="63" text-anchor="middle" class="iso-name">Campo</text>
               <text x="280" y="79" text-anchor="middle" class="iso-sub">Sondas · 14 pts</text>
             </g>
             <g class="iso-layer" data-layer="1" transform="translate(0,170)" role="button" tabindex="0" aria-label="Capa 02 Control y licencia: WIN TR y TOKEN USB">
-              <path class="face-side" d="M130 50 L280 100 L280 132 L130 82 Z"></path>
-              <path class="face-side" d="M430 50 L280 100 L280 132 L430 82 Z"></path>
-              <path class="face-top" d="M280 0 L430 50 L280 100 L130 50 Z"></path>
-              <circle cx="280" cy="16" r="3" fill="#35d6f5"></circle>
+              <path class="face-side" d="M130 50 L280 100 L280 132 L130 82 Z"/>
+              <path class="face-side" d="M430 50 L280 100 L280 132 L430 82 Z"/>
+              <path class="face-top" d="M280 0 L430 50 L280 100 L130 50 Z"/>
+              <circle cx="280" cy="16" r="3" fill="#35d6f5"/>
               <text x="280" y="43" text-anchor="middle" class="iso-num">CAPA 02</text>
               <text x="280" y="63" text-anchor="middle" class="iso-name">Control y licencia</text>
               <text x="280" y="79" text-anchor="middle" class="iso-sub">WIN TR · TOKEN USB</text>
             </g>
             <g class="iso-layer" data-layer="2" transform="translate(0,310)" role="button" tabindex="0" aria-label="Capa 03 Datos y trazabilidad: SQL local, VPN y reportes con QR">
-              <path class="face-side" d="M130 50 L280 100 L280 132 L130 82 Z"></path>
-              <path class="face-side" d="M430 50 L280 100 L280 132 L430 82 Z"></path>
-              <path class="face-top" d="M280 0 L430 50 L280 100 L130 50 Z"></path>
-              <circle cx="280" cy="16" r="3" fill="#35d6f5"></circle>
+              <path class="face-side" d="M130 50 L280 100 L280 132 L130 82 Z"/>
+              <path class="face-side" d="M430 50 L280 100 L280 132 L430 82 Z"/>
+              <path class="face-top" d="M280 0 L430 50 L280 100 L130 50 Z"/>
+              <circle cx="280" cy="16" r="3" fill="#35d6f5"/>
               <text x="280" y="43" text-anchor="middle" class="iso-num">CAPA 03</text>
               <text x="280" y="63" text-anchor="middle" class="iso-name">Datos y trazabilidad</text>
               <text x="280" y="79" text-anchor="middle" class="iso-sub">SQL local · VPN · QR</text>
             </g>
           </svg>
           <p class="diagram-cap">Diagrama ilustrativo · seleccionable</p>
-        <div class="tilt-glare" aria-hidden="true"></div></div>
+        </div>
       </div>
     </div>
   </section>
@@ -961,21 +1020,21 @@
         <p>No publicamos citas sin aprobación escrita. Espacios reservados para testimonios verificados.</p>
       </div>
       <div class="testimonials">
-        <article class="tcard reveal" data-tilt="">
+        <article class="tcard reveal">
           <p class="q" aria-hidden="true">“</p>
           <p class="tplaceholder">[FALTA DE DATO: testimonio aprobado de cliente]</p>
           <p class="tfoot">[FALTA DE DATO: nombre, rol e institución]<br>Uso de nombre y logo sujeto a autorización escrita.</p>
-        <div class="tilt-glare" aria-hidden="true"></div></article>
-        <article class="tcard reveal" data-tilt="" style="--gx: 52.1%; --gy: 13.6%;">
+        </article>
+        <article class="tcard reveal">
           <p class="q" aria-hidden="true">“</p>
           <p class="tplaceholder">[FALTA DE DATO: testimonio aprobado de cliente]</p>
           <p class="tfoot">[FALTA DE DATO: nombre, rol e institución]<br>Uso de nombre y logo sujeto a autorización escrita.</p>
-        <div class="tilt-glare" aria-hidden="true"></div></article>
-        <article class="tcard reveal" data-tilt="">
+        </article>
+        <article class="tcard reveal">
           <p class="q" aria-hidden="true">“</p>
           <p class="tplaceholder">[FALTA DE DATO: testimonio aprobado de cliente]</p>
           <p class="tfoot">[FALTA DE DATO: nombre, rol e institución]<br>Uso de nombre y logo sujeto a autorización escrita.</p>
-        <div class="tilt-glare" aria-hidden="true"></div></article>
+        </article>
       </div>
     </div>
   </section>
@@ -988,26 +1047,38 @@
         <p>Monitoreo, control de calidad, reparación y certificación eléctrica para instituciones de salud.</p>
       </div>
       <div class="svc-grid">
-        <article class="svc-card reveal" data-tilt="">
-          <span class="svc-tag">Monitoreo</span>
-          <h3>Monitoreo SCADA MOD1TEC</h3>
-          <p>Sondas Tipo A/B, concentradores de 14 puntos, panel WIN TR con TOKEN USB, SQL local y reportes con QR.</p>
-        <div class="tilt-glare" aria-hidden="true"></div></article>
-        <article class="svc-card reveal" data-tilt="" style="--gx: 61.0%; --gy: 87.2%;">
-          <span class="svc-tag">Calidad</span>
-          <h3>Control de calidad en hemocentros</h3>
-          <p>Equipos protocolizados y software de control de calidad según normas ANMAT/AABB.</p>
-        <div class="tilt-glare" aria-hidden="true"></div></article>
-        <article class="svc-card reveal" data-tilt="">
-          <span class="svc-tag">Servicio técnico</span>
-          <h3>Reparación de equipamiento médico</h3>
-          <p>Centrífugas, centrífugas refrigeradas, pipetas, micropipetas y balanzas.</p>
-        <div class="tilt-glare" aria-hidden="true"></div></article>
-        <article class="svc-card reveal" data-tilt="">
-          <span class="svc-tag">Eléctrico</span>
-          <h3>Certificaciones eléctricas</h3>
-          <p>Medición de puesta a tierra y certificados para medidor (DCI).</p>
-        <div class="tilt-glare" aria-hidden="true"></div></article>
+        <article class="svc-card reveal">
+          <figure class="svc-media"><img src="assets/inglop/mod1tec/mod1tec%20install.webp" alt="Equipo MOD1TEC instalado en pared" loading="lazy" width="1774" height="1128"></figure>
+          <div class="svc-body">
+            <span class="svc-tag">Monitoreo</span>
+            <h3>Monitoreo SCADA MOD1TEC</h3>
+            <p>Sondas Tipo A/B, concentradores de 14 puntos, panel WIN TR con TOKEN USB, SQL local y reportes con QR.</p>
+          </div>
+        </article>
+        <article class="svc-card reveal">
+          <figure class="svc-media"><img src="assets/inglop/servicios/control%20de%20calidad.png" alt="Trabajo de control de calidad en laboratorio" loading="lazy" width="1570" height="1010"></figure>
+          <div class="svc-body">
+            <span class="svc-tag">Calidad</span>
+            <h3>Control de calidad en hemocentros</h3>
+            <p>Equipos protocolizados y software de control de calidad según normas ANMAT/AABB.</p>
+          </div>
+        </article>
+        <article class="svc-card reveal">
+          <figure class="svc-media"><img src="assets/inglop/servicios/reparacion.jpeg" alt="Reparación de equipamiento médico" loading="lazy" width="640" height="417"></figure>
+          <div class="svc-body">
+            <span class="svc-tag">Servicio técnico</span>
+            <h3>Reparación de equipamiento médico</h3>
+            <p>Centrífugas, centrífugas refrigeradas, pipetas, micropipetas y balanzas.</p>
+          </div>
+        </article>
+        <article class="svc-card reveal">
+          <figure class="svc-media"><img src="assets/inglop/servicios/TELURIMETRO.jpg" alt="Técnico midiendo puesta a tierra con telurímetro" loading="lazy" width="1500" height="1001"></figure>
+          <div class="svc-body">
+            <span class="svc-tag">Eléctrico</span>
+            <h3>Certificaciones eléctricas</h3>
+            <p>Medición de puesta a tierra y certificados para medidor (DCI).</p>
+          </div>
+        </article>
       </div>
     </div>
   </section>
@@ -1076,7 +1147,7 @@
             <h3>Contacto directo</h3>
             <a href="mailto:info@inglop.com.ar">info@inglop.com.ar</a>
             <a href="tel:+541144722891">11-4472-2891</a>
-            <a class="btn btn-wa" href="https://wa.me/5491144722891" target="_blank" rel="noopener" style="">Escribir por WhatsApp</a>
+            <a class="btn btn-wa" href="https://wa.me/5491144722891" target="_blank" rel="noopener">Escribir por WhatsApp</a>
             <p class="micro" style="margin-top:.5rem">Coordinación por email o WhatsApp. Sin SLA comprometido en este borrador.</p>
           </div>
         </div>
@@ -1087,11 +1158,11 @@
           <div class="field-row">
             <div class="field">
               <label for="f-nombre">Nombre y apellido</label>
-              <input id="f-nombre" name="nombre" type="text" autocomplete="name" placeholder="Nombre" required="">
+              <input id="f-nombre" name="nombre" type="text" autocomplete="name" placeholder="Nombre" required>
             </div>
             <div class="field">
               <label for="f-inst">Institución</label>
-              <input id="f-inst" name="institucion" type="text" autocomplete="organization" placeholder="Hemocentro, laboratorio…" required="">
+              <input id="f-inst" name="institucion" type="text" autocomplete="organization" placeholder="Hemocentro, laboratorio…" required>
             </div>
           </div>
           <div class="field-row">
@@ -1106,7 +1177,7 @@
           </div>
           <div class="field">
             <label for="f-mail">Email institucional</label>
-            <input id="f-mail" name="email" type="email" autocomplete="email" placeholder="nombre@institucion.org" required="">
+            <input id="f-mail" name="email" type="email" autocomplete="email" placeholder="nombre@institucion.org" required>
           </div>
           <div class="field">
             <label for="f-tema">Alcance de interés</label>
@@ -1124,12 +1195,12 @@
             <textarea id="f-msg" name="mensaje" placeholder="Cantidad de equipos, rangos, si ya tiene monitoreo…"></textarea>
           </div>
           <label class="consent">
-            <input id="f-ok" type="checkbox" name="consentimiento" required="">
+            <input id="f-ok" type="checkbox" name="consentimiento" required>
             <span>Acepto ser contactado por Inglop por este pedido. Texto de privacidad y consentimiento: [DATO FALTANTE] a revisión legal.</span>
           </label>
           <p class="form-note">Maqueta de formulario. Al publicar requiere backend, aviso de privacidad y evento GA4 <code>submit_evaluacion</code>.</p>
           <button class="btn btn-primary btn-block" type="submit">Enviar solicitud</button>
-          <p class="form-msg" id="form-msg" role="status" hidden=""></p>
+          <p class="form-msg" id="form-msg" role="status" hidden></p>
         </form>
       </div>
     </div>
@@ -1140,11 +1211,7 @@
   <div class="wrap footer-grid">
     <div class="footer-brand">
       <a class="brand" href="#inicio" aria-label="Inglop, inicio">
-        <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
-          <rect x="1" y="1" width="30" height="30" rx="8" fill="#0d2038" stroke="rgba(53,214,245,.55)"></rect>
-          <path d="M5.5 18.5h5l3-8.5 4.5 15 3-9.5h6" stroke="#35d6f5" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
-        </svg>
-        INGLOP
+        <img class="brand-img" src="assets/inglop/logo/INGLOPPNGblanco.png" alt="Inglop" width="270" height="239">
       </a>
       <p>Sistemas SCADA de monitoreo de temperatura, control de calidad en hemocentros, reparación de equipamiento médico y certificaciones eléctricas.</p>
       <span class="footer-draft">BORRADOR NO PUBLICADO — REVISIÓN HUMANA REQUERIDA</span>
@@ -1302,7 +1369,7 @@
 
     /* 2. Tilt 3D + brillo que sigue al puntero en tarjetas y diagrama */
     if (!reduce && fine) {
-      var tilts = document.querySelectorAll('.sys-card, .fact, .svc-card, .arch-diagram, .tcard, .aud-card');
+      var tilts = document.querySelectorAll('.sys-card, .fact, .svc-card, .arch-diagram, .tcard, .aud-card, .eq-card');
       tilts.forEach(function (el) {
         el.setAttribute('data-tilt', '');
         if (!el.querySelector('.tilt-glare')) {
@@ -1426,6 +1493,5 @@
     }
   })();
 </script>
-
-
-</body></html>
+</body>
+</html>
