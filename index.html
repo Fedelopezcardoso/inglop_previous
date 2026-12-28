@@ -5,6 +5,7 @@
   <link rel="icon" href="./assets/inglop/logo/INGLOP.ico">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
 <title>Inglop — Control térmico trazable</title>
 <meta name="description" content="Inglop: monitoreo SCADA MOD1TEC para hemocentros, reparación de equipamiento médico y certificaciones eléctricas DCI.">
 <style>
@@ -188,6 +189,29 @@
   .acc-panel ul{list-style:none;margin:.2rem 0 0;padding:0}
   .acc-panel li{position:relative;padding-left:.85rem;font-size:.78rem;color:#a9bbcf;margin-bottom:.35rem;line-height:1.5}
   .acc-panel li::before{content:"";position:absolute;left:0;top:.65em;width:4px;height:4px;border-radius:50%;background:var(--cyan)}
+
+  /* Ficha técnica */
+  .spec-block{margin-top:2rem;border-top:1px solid var(--line);padding-top:2rem}
+  .spec-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:.8rem;margin-bottom:1.2rem}
+  .spec-head h3{font-size:clamp(1.25rem,2vw,1.6rem);margin:0;color:#fff;letter-spacing:-.02em}
+  .spec-head p{margin:0;font-size:.82rem;color:var(--muted);max-width:58ch}
+  .spec-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.9rem}
+  .spec-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:1.15rem 1.2rem;min-width:0;overflow-x:auto}
+  .spec-card h4{margin:0 0 .7rem;font-family:var(--mono);font-size:.6rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--cyan)}
+  .spec-card ul{list-style:none;margin:0;padding:0}
+  .spec-card li{position:relative;padding-left:.85rem;font-size:.78rem;color:#b3c4d7;margin:0 0 .4rem;line-height:1.5}
+  .spec-card li:last-child{margin-bottom:0}
+  .spec-card li::before{content:"";position:absolute;left:0;top:.62em;width:4px;height:4px;border-radius:50%;background:var(--cyan)}
+  .spec-card li strong{color:#e6f1fd;font-weight:700}
+  .spec-card.is-wide{grid-column:1/-1}
+  .spec-card.is-wide ul{columns:2;column-gap:2.4rem}
+  .spec-card.is-wide li{break-inside:avoid}
+  .spec-note{font-size:.68rem;color:var(--faint);margin:.75rem 0 0;line-height:1.5}
+  .spec-table{width:100%;border-collapse:collapse;font-size:.74rem}
+  .spec-table th{font-family:var(--mono);font-size:.55rem;letter-spacing:.1em;text-transform:uppercase;color:#8fa4bc;text-align:left;font-weight:700;padding:0 .55rem .45rem 0;border-bottom:1px solid var(--line);white-space:nowrap}
+  .spec-table td{padding:.45rem .55rem .45rem 0;border-bottom:1px solid rgba(255,255,255,.06);color:#b3c4d7;vertical-align:top;line-height:1.45}
+  .spec-table tr:last-child td{border-bottom:0;padding-bottom:0}
+  .spec-table td:first-child{color:#e6f1fd;font-weight:700;white-space:nowrap}
   .arch-diagram{position:relative;background:radial-gradient(420px 320px at 50% 45%,rgba(53,214,245,.08),transparent 70%);border:1px solid var(--line);border-radius:20px;padding:1rem}
   .arch-diagram svg{display:block;width:100%;height:auto}
   .iso-layer{cursor:pointer;opacity:.42;transition:opacity .3s ease,filter .3s ease}
@@ -282,6 +306,8 @@
     .facts-grid{grid-template-columns:1fr 1fr}
     .arch-grid{grid-template-columns:1fr;gap:1.8rem}
     .arch-diagram{max-width:620px;margin:0 auto}
+    .spec-grid{grid-template-columns:1fr}
+    .spec-card.is-wide ul{columns:1}
     .conv-grid{grid-template-columns:1fr;gap:1.8rem}
     .footer-grid{grid-template-columns:1fr 1fr;gap:1.6rem}
     .testimonials{grid-template-columns:1fr}
@@ -559,8 +585,8 @@
         </div>
         <p class="hero-note">Especificaciones según Manual del Usuario MOD1TEC.</p>
       </div>
-      <div class="sys-card" aria-label="Esquema ilustrativo de la cadena de medición MOD1TEC">
-        <div class="sys-head"><span class="dot" aria-hidden="true"></span> Esquema del sistema <span class="tag">ilustrativo</span></div>
+      <div class="sys-card" aria-label="Esquema de la cadena de medición MOD1TEC">
+        <div class="sys-head"><span class="dot" aria-hidden="true"></span> Esquema del sistema <span class="tag">Arquitectura MOD1TEC</span></div>
         <ol class="sys-chain">
           <li><span class="num">01</span><div><strong>Sonda Tipo A / B</strong><small>Mide la temperatura del equipo</small></div><em class="chip green">Mide</em></li>
           <li><span class="num">02</span><div><strong>Concentrador · hasta 14 pts</strong><small>Lee, filtra y sube a la red Wi-Fi</small></div><em class="chip">Sube</em></li>
@@ -628,7 +654,7 @@
           <div class="sol-num">01</div>
           <div class="sol-main">
             <h3>Monitoreo SCADA MOD1TEC</h3>
-            <p>Monitoreo y registro de temperatura con sondas Tipo A y Tipo B, concentradores de hasta 14 puntos, panel WIN TR con TOKEN USB, base SQL local y reportes con QR. Control de calidad en hemocentros según normas ANMAT/AABB.</p>
+            <p>Monitoreo y registro de temperatura con sondas Tipo A y Tipo B, concentradores de hasta 14 puntos, panel WIN TR con TOKEN USB, base SQL local y reportes con QR. Hasta 3.500 puntos por sistema; registro continuo y reportes automáticos cada 4 h por defecto. Control de calidad en hemocentros según normas ANMAT/AABB.</p>
             <div class="sol-tags">
               <span class="tag">Hemocentros</span>
               <span class="tag">ANMAT / AABB</span>
@@ -691,7 +717,7 @@
           <div class="eq-body">
             <span class="svc-tag">v1 · 14 entradas</span>
             <h3>MOD1TEC v1 · 14 entradas</h3>
-            <p>Entradas 1-12 para sondas Tipo A y 13-14 para Tipo B. Imagen del sitio.</p>
+            <p>Entradas 1-12 para sondas Tipo A y 13-14 para Tipo B. LED rojo de funcionamiento y alimentación de 9 Vcc (5 W máx.). Imagen del sitio.</p>
           </div>
         </article>
         <article class="eq-card reveal">
@@ -723,8 +749,9 @@
       </div>
       <div class="sim-shell reveal">
         <div class="sim-top">
-          <div class="tabs" role="tablist" aria-label="Estados simulados de MOD1TEC">
+          <div class="tabs" role="tablist" aria-label="Estados del sistema MOD1TEC">
             <button class="tab" id="simtab-normal" role="tab" aria-selected="true" aria-controls="sim-normal" type="button">Operación normal</button>
+            <button class="tab" id="simtab-high" role="tab" aria-selected="false" aria-controls="sim-high" type="button" tabindex="-1">Máxima temperatura</button>
             <button class="tab" id="simtab-low" role="tab" aria-selected="false" aria-controls="sim-low" type="button" tabindex="-1">Baja temperatura</button>
             <button class="tab" id="simtab-loss" role="tab" aria-selected="false" aria-controls="sim-loss" type="button" tabindex="-1">Pérdida de concentrador</button>
             <button class="tab" id="simtab-sensor" role="tab" aria-selected="false" aria-controls="sim-sensor" type="button" tabindex="-1">Sensor desconectado</button>
@@ -732,18 +759,18 @@
           </div>
         </div>
         <div class="sim-label">
-          <span class="tag amber">Simulación ilustrativa basada en comportamiento de manual</span>
-          <span>Los valores son de ejemplo.</span>
+          <span class="tag amber">Comportamiento documentado en el Manual del Usuario MOD1TEC</span>
+          <span>Los umbrales y consignas se configuran por punto.</span>
         </div>
 
         <div class="sim-panel tone-green" id="sim-normal" role="tabpanel" aria-labelledby="simtab-normal">
           <div class="sim-col">
             <div class="col-head"><b>01</b> Sonda / Equipo</div>
             <p class="sim-equip">Heladera de hemocomponentes</p>
-            <p class="sim-type">Sonda Tipo A · ejemplo</p>
+            <p class="sim-type">Sonda Tipo A</p>
             <div class="sim-reading">4,2 °C</div>
             <span class="badge">En rango</span>
-            <p class="sim-small">Consigna de ejemplo: 2-6 °C. La consigna real es de cada cliente y equipo.</p>
+            <p class="sim-small">Consigna configurada: 2-6 °C. Cada equipo define su rango.</p>
           </div>
           <div class="sim-col">
             <div class="col-head"><b>02</b> Condición / WIN TR</div>
@@ -765,11 +792,41 @@
           </div>
         </div>
 
+        <div class="sim-panel tone-amber" id="sim-high" role="tabpanel" aria-labelledby="simtab-high" hidden>
+          <div class="sim-col">
+            <div class="col-head"><b>01</b> Sonda / Equipo</div>
+            <p class="sim-equip">Heladera de hemocomponentes</p>
+            <p class="sim-type">Sonda Tipo A</p>
+            <div class="sim-reading">8,9 °C</div>
+            <span class="badge">Sobre máximo</span>
+            <p class="sim-small">El valor supera la temperatura máxima configurada para el punto.</p>
+          </div>
+          <div class="sim-col">
+            <div class="col-head"><b>02</b> Condición / WIN TR</div>
+            <ul class="sim-list">
+              <li>El fondo del nombre del punto cambia a violeta en la pantalla.</li>
+              <li>Suena la alarma y se envía mail si la alarma del punto está habilitada, pasado RETR ALARM SEG.</li>
+              <li>Se envía un mail al activarse y otro al finalizar la alarma.</li>
+              <li>La histéresis define cuántos grados debe volver el valor para desactivar la alarma.</li>
+            </ul>
+          </div>
+          <div class="sim-col">
+            <div class="col-head"><b>03</b> Señal real verificada</div>
+            <span class="signal-badge">Alarma y mail</span>
+            <dl class="signal-rows">
+              <div><dt>Alarma sonora</dt><dd>Sí</dd></div>
+              <div><dt>Mail</dt><dd>Activación y fin</dd></div>
+              <div><dt>Pantalla</dt><dd>Nombre en violeta</dd></div>
+              <div><dt>Cierre</dt><dd>Histéresis</dd></div>
+            </dl>
+          </div>
+        </div>
+
         <div class="sim-panel tone-violet" id="sim-low" role="tabpanel" aria-labelledby="simtab-low" hidden>
           <div class="sim-col">
             <div class="col-head"><b>01</b> Sonda / Equipo</div>
             <p class="sim-equip">Heladera de hemocomponentes</p>
-            <p class="sim-type">Sonda Tipo A · ejemplo</p>
+            <p class="sim-type">Sonda Tipo A</p>
             <div class="sim-reading">1,4 °C</div>
             <span class="badge">Bajo mínimo</span>
             <p class="sim-small">El valor está por debajo de la temperatura mínima configurada.</p>
@@ -886,7 +943,7 @@
           </div>
         </div>
 
-        <p class="sim-foot">Simulación ilustrativa basada en comportamiento de manual. No representa datos de una instalación real ni métricas de clientes.</p>
+        <p class="sim-foot">Comportamiento documentado en el Manual del Usuario MOD1TEC. Cada consigna, umbral y demora se configura por punto.</p>
       </div>
     </div>
   </section>
@@ -972,7 +1029,7 @@
       <div class="section-head reveal">
         <p class="eyebrow">Arquitectura</p>
         <h2 id="arch-title">Tres capas, una operación.</h2>
-        <p>Campo, control y trazabilidad. Seleccione una capa en la lista o en el diagrama.</p>
+        <p>Campo, control y trazabilidad. Seleccione una capa en la lista o en el diagrama. Abajo, la ficha técnica resumida del Manual del Usuario.</p>
       </div>
       <div class="arch-grid reveal">
         <div class="acc" id="archAcc">
@@ -986,6 +1043,8 @@
                 <li>Entradas 1-12 para Tipo A; 13-14 para Tipo B.</li>
                 <li>Alargues blindados de 3 hilos; reemplazo de sonda en caliente con reseteo automático.</li>
                 <li>Wi-Fi con una IP fija por concentrador; hasta 30 m a la antena.</li>
+                <li>Alimentación 9 Vcc (transmisor 100-240 Vca), consumo máx. 5 W; ambiente 0 a 45 °C y 95 % HR.</li>
+                <li>Hasta 3.500 puntos de medición por sistema.</li>
               </ul>
             </div>
           </article>
@@ -997,6 +1056,7 @@
               <p>Software WIN TR en una PC Windows 7 o superior, con TOKEN USB obligatorio.</p>
               <ul>
                 <li>Si el TOKEN se desconecta, el programa se cierra a los 30 minutos.</li>
+                <li>Registro continuo: se guarda una fila solo cuando el valor cambia, con fecha y hora exactas.</li>
                 <li>Ajustes de alarma con nivel 9 (máximo 10): RETR ALARM SEG, REPT ALARM MIN e histéresis.</li>
                 <li>Ajustes Especiales (INVÁLIDOS, MAIL, REPORTES AUTOMÁTICOS) solo los realiza el servicio técnico.</li>
               </ul>
@@ -1112,7 +1172,63 @@
               </g>
             </g>
           </svg>
-          <p class="diagram-cap">Diagrama ilustrativo · seleccionable</p>
+          <p class="diagram-cap">Diagrama del sistema · seleccionable</p>
+        </div>
+      </div>
+
+      <div class="spec-block reveal">
+        <div class="spec-head">
+          <h3>Ficha técnica MOD1TEC</h3>
+          <p>Resumen de las especificaciones del Manual del Usuario MOD1TEC: sondas, concentrador, panel y alarmas.</p>
+        </div>
+        <div class="spec-grid">
+          <article class="spec-card is-wide">
+            <h4>Sondas</h4>
+            <table class="spec-table">
+              <thead>
+                <tr><th>Sonda</th><th>Rango</th><th>Cuerpo</th><th>Error total</th><th>Uso</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Tipo A</td><td>-45 a +70 °C</td><td>Acero inoxidable</td><td>±0,5 °C + 1 dígito</td><td>Digital; heladeras, conservadoras, ambientes y plasmas</td></tr>
+                <tr><td>Tipo B</td><td>-120 a +100 °C</td><td>Bronce</td><td>±1 °C</td><td>Analógica con compensación en el concentrador; muy baja temperatura (-80 °C)</td></tr>
+              </tbody>
+            </table>
+            <p class="spec-note">Cable de sonda de hasta 1 m. Alargues blindados de 3 hilos (0,3 mm²) con conector estéreo de 3,5 mm. El reemplazo de sonda es en caliente: el concentrador se resetea automáticamente.</p>
+          </article>
+
+          <article class="spec-card">
+            <h4>Concentrador</h4>
+            <ul>
+              <li><strong>14 puntos por concentrador:</strong> entradas 1-12 para sondas Tipo A y 13-14 para Tipo B.</li>
+              <li><strong>Hasta 3.500 puntos por sistema:</strong> temperatura, humedad, presión y otras variables.</li>
+              <li>Alimentación <strong>9 Vcc</strong> (transformador 100-240 Vca, 50/60 Hz), consumo máximo <strong>5 W</strong>.</li>
+              <li>Condiciones ambientales: <strong>0 a 45 °C</strong> y humedad hasta <strong>95 % HR</strong>.</li>
+              <li>Wi-Fi: <strong>una IP fija por concentrador</strong> y hasta <strong>30 m</strong> a la antena.</li>
+              <li><strong>LED rojo = funcionando bien.</strong> Lee, filtra valores espurios y completa el cálculo de las sondas Tipo B.</li>
+            </ul>
+          </article>
+
+          <article class="spec-card">
+            <h4>Panel WIN TR</h4>
+            <ul>
+              <li>Corre en cualquier PC con <strong>Windows 7 o superior</strong>; acceso con usuario y clave.</li>
+              <li><strong>TOKEN USB obligatorio:</strong> si se desconecta, el programa se cierra automáticamente a los <strong>30 minutos</strong>.</li>
+              <li>Base <strong>SQL local</strong> en la PC del panel; la tabla de históricos puede moverse a servidor, FTP o VPN.</li>
+              <li><strong>Registro continuo:</strong> se inserta una fila solo cuando el valor cambia, con fecha y hora exactas.</li>
+              <li>Ajustes de alarma con <strong>nivel 9 de autorización (máximo 10)</strong>; los ajustes especiales los realiza el servicio técnico.</li>
+            </ul>
+          </article>
+
+          <article class="spec-card is-wide">
+            <h4>Alarmas y reportes</h4>
+            <ul>
+              <li><strong>Máxima:</strong> alarma sonora y mail tras <strong>RETR ALARM SEG</strong> (0 a 10.000 s), si está habilitada; mail de activación y de finalización.</li>
+              <li><strong>Mínima:</strong> aviso solo visual (fondo violeta), sin sonido ni mail.</li>
+              <li><strong>Pérdida de concentrador:</strong> alarma tras <strong>30 s</strong>; mail con las últimas lecturas y otro al restaurarse la comunicación.</li>
+              <li><strong>Histéresis</strong> independiente 01-12 y 13-14; <strong>REPT ALARM MIN</strong> para repetir una alarma vigente.</li>
+              <li><strong>Reportes automáticos cada 4 h por defecto</strong> (configurable), en papel y BMP; QR con fecha y hora; exportación a Excel, PDF o XMF.</li>
+            </ul>
+          </article>
         </div>
       </div>
     </div>
@@ -1123,12 +1239,12 @@
       <div class="section-head reveal">
         <p class="eyebrow">Tiempos y estados</p>
         <h2 id="times-title">Lo que el manual define, en una vista.</h2>
-        <p>Esperas, cierres y reportes que el sistema trata distinto. Los valores son los documentados; las barras son ilustrativas.</p>
+        <p>Esperas, cierres y reportes que el sistema trata distinto, según el Manual del Usuario MOD1TEC.</p>
       </div>
       <div class="example-panel reveal">
         <div class="example-head">
           <h3>Tiempos y comportamientos</h3>
-          <span class="example-stamp">DATOS DE EJEMPLO — NO REPRESENTAN MÉTRICAS DE CLIENTES REALES</span>
+          <span class="tag">Manual del Usuario MOD1TEC</span>
         </div>
         <div class="bars">
           <div class="bar-row">
@@ -1157,7 +1273,7 @@
             <div class="bar-value">sin alarma</div>
           </div>
         </div>
-        <p class="example-foot">Barras ilustrativas, no a escala. Valores tomados del Manual del Usuario MOD1TEC.</p>
+        <p class="example-foot">Valores tomados del Manual del Usuario MOD1TEC.</p>
       </div>
     </div>
   </section>
@@ -1172,10 +1288,10 @@
 
       <figure class="client-hero reveal">
         <div class="client-hero-media">
-          <img src="assets/inglop/clientes/clientes-banda.jpg" alt="Sensor de temperatura montado en pared de laboratorio, imagen ilustrativa generada con IA" loading="lazy" width="1536" height="801">
+          <img src="assets/inglop/clientes/clientes-banda.jpg" alt="Sensor de temperatura montado en pared de laboratorio, imagen generada con IA" loading="lazy" width="1536" height="801">
         </div>
         <figcaption>
-          <p class="ch-kicker">Imagen ilustrativa · Generada con IA</p>
+          <p class="ch-kicker">Imagen generada con IA</p>
           <p class="ch-quote">La confianza no se promete: se mide en años.</p>
           <p class="ch-meta">12 años con Fundosol · 9 con Fuhesa · 6 con Censsa</p>
         </figcaption>
@@ -1218,7 +1334,7 @@
           <div class="svc-body">
             <span class="svc-tag">Monitoreo</span>
             <h3>Monitoreo SCADA MOD1TEC</h3>
-            <p>Sondas Tipo A/B, concentradores de 14 puntos, panel WIN TR con TOKEN USB, SQL local y reportes con QR.</p>
+            <p>Sondas Tipo A/B, concentradores de 14 puntos, panel WIN TR con TOKEN USB, SQL local y reportes con QR. Histórico exportable y acceso remoto por VPN.</p>
           </div>
         </article>
         <article class="svc-card reveal">
@@ -1288,6 +1404,26 @@
         <details>
           <summary>¿Qué cubren la certificación DCI y las reparaciones?</summary>
           <p>Se realizan <strong>medición de puesta a tierra y certificados para medidor (DCI)</strong>, y reparación de <strong>centrífugas, centrífugas refrigeradas, pipetas, micropipetas y balanzas</strong>. El alcance documental del certificado y los plazos de reparación se coordinan en la evaluación.</p>
+        </details>
+        <details>
+          <summary>¿Cuántos puntos puede monitorear el sistema?</summary>
+          <p>Cada <strong>concentrador admite 14 puntos</strong>: entradas 1-12 para sondas Tipo A y 13-14 para sondas Tipo B. El sistema completo puede manejar hasta <strong>3.500 puntos</strong> de medición (temperatura, humedad, presión y otras variables).</p>
+        </details>
+        <details>
+          <summary>¿Cada cuánto se guarda el histórico?</summary>
+          <p>El registro es continuo, pero <strong>solo se inserta una fila cuando el valor cambia</strong>, con la nueva medición y el momento exacto. Se guarda en una <strong>base SQL local</strong> en la PC del panel. La tabla de históricos puede moverse a un servidor, FTP o VPN.</p>
+        </details>
+        <details>
+          <summary>¿Qué pasa si se corta la luz o se cae el Wi-Fi?</summary>
+          <p>Ante la <strong>pérdida de un concentrador</strong>, el sistema espera <strong>30 segundos</strong> antes de disparar la alarma: es el tiempo típico de reposición ante un microcorte. Si persiste, envía un mail con las últimas lecturas; al volver la comunicación, envía otro con las primeras. Conviene revisar la alimentación (9 Vcc), la cobertura (≤30 m) y la IP fija del concentrador.</p>
+        </details>
+        <details>
+          <summary>¿Qué se puede configurar en las alarmas?</summary>
+          <p>Los ajustes de alarma (nivel 9, máximo 10) incluyen: <strong>RETR ALARM SEG</strong>, segundos de demora antes de activar sonido y mail (0 a 10.000 s); <strong>REPT ALARM MIN</strong>, minutos para repetir una alarma vigente; e <strong>histéresis</strong> independiente para las entradas 1-12 y 13-14. La temperatura máxima y mínima se configura por punto.</p>
+        </details>
+        <details>
+          <summary>¿Se puede cambiar una sonda sin detener el monitoreo?</summary>
+          <p>Sí. El reemplazo es <strong>en caliente</strong>: se desconecta la sonda del alargue con el sistema funcionando y se conecta la nueva. El concentrador se resetea automáticamente y luego se normaliza. El cable de sonda es de hasta 1 m y los alargues son blindados de 3 hilos (0,3 mm²) con conector estéreo de 3,5 mm.</p>
         </details>
       </div>
     </div>
