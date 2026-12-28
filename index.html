@@ -110,6 +110,44 @@
   .client-words li{font-weight:800;letter-spacing:.15em;font-size:1rem;color:#d3deec;opacity:.82}
   .clients-note{margin:0 0 0 auto;font-family:var(--mono);font-size:.58rem;line-height:1.5;color:var(--faint);max-width:36ch;text-align:right}
 
+  /* Integraciones */
+  .integ-strip{padding:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:linear-gradient(90deg,rgba(53,214,245,.07),rgba(7,15,28,.55) 42%,rgba(7,15,28,.55))}
+  .integ-inner{display:flex;align-items:center;gap:1.4rem;flex-wrap:wrap}
+  .integ-label{font-family:var(--mono);font-size:.62rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin:0;line-height:1.5}
+  .integ-label span{display:block;color:var(--cyan)}
+  .integ-list{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap;list-style:none;margin:0;padding:0}
+  .integ-item{display:inline-flex;align-items:center;gap:.5rem;border:1px solid var(--line);background:rgba(255,255,255,.03);border-radius:999px;padding:.38rem .9rem .38rem .5rem;font-size:.8rem;font-weight:700;color:#dbe7f5;transition:border-color .2s ease,background .2s ease,transform .2s ease}
+  .integ-item:hover{border-color:rgba(53,214,245,.45);background:rgba(53,214,245,.07);transform:translateY(-2px)}
+  .integ-ico{width:30px;height:30px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:rgba(53,214,245,.12);border:1px solid rgba(53,214,245,.28);color:var(--cyan);flex:none}
+  .integ-ico svg{width:16px;height:16px;display:block;fill:currentColor}
+  .integ-ico svg.stroke{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .integ-note{margin:0 0 0 auto;font-family:var(--mono);font-size:.58rem;line-height:1.5;color:var(--faint);max-width:34ch;text-align:right}
+
+  /* Visor del manual */
+  .manual-viewer{border:1px solid var(--line);border-radius:20px;background:linear-gradient(180deg,rgba(15,27,46,.72),rgba(7,15,28,.62));overflow:hidden;box-shadow:0 24px 70px rgba(0,0,0,.3);transition:border-color .25s ease,box-shadow .25s ease}
+  .manual-viewer:hover{border-color:rgba(53,214,245,.32);box-shadow:0 24px 70px rgba(0,0,0,.35),0 0 44px rgba(53,214,245,.07)}
+  .manual-viewer summary{display:flex;align-items:center;gap:1rem;padding:1.05rem 1.25rem;cursor:pointer;list-style:none;min-height:64px}
+  .manual-viewer summary::-webkit-details-marker{display:none}
+  .manual-viewer summary::after{display:none}
+  .mv-ico{width:46px;height:46px;border-radius:14px;display:inline-flex;align-items:center;justify-content:center;background:rgba(53,214,245,.1);border:1px solid rgba(53,214,245,.3);color:var(--cyan);flex:none;transition:border-color .2s ease}
+  .manual-viewer summary:hover .mv-ico{border-color:rgba(53,214,245,.65)}
+  .mv-ico svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .mv-text{display:flex;flex-direction:column;gap:.18rem;min-width:0}
+  .mv-text strong{font-size:.98rem;color:#fff;letter-spacing:-.01em}
+  .mv-text small{font-family:var(--mono);font-size:.6rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  .mv-cta{margin-left:auto;display:inline-flex;align-items:center;gap:.55rem;font-family:var(--mono);font-size:.62rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--cyan);white-space:nowrap}
+  .mv-cta i{font-style:normal;display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border:1px solid rgba(53,214,245,.4);border-radius:50%;font-size:1rem;line-height:1;transition:transform .25s ease,background .25s ease}
+  .manual-viewer[open] .mv-cta i{transform:rotate(45deg);background:rgba(53,214,245,.14)}
+  .mv-body{border-top:1px solid var(--line);padding:1rem 1.1rem 1.15rem;animation:mvOpen .35s ease}
+  @keyframes mvOpen{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+  .mv-toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;margin-bottom:.8rem}
+  .mv-toolbar .tag{text-transform:none;letter-spacing:.03em}
+  .mv-toolbar .btn{margin-left:auto}
+  .mv-frame{position:relative;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#0a1627}
+  .mv-frame iframe{display:block;width:100%;height:min(78vh,760px);border:0;background:#0a1627}
+  .mv-fallback{padding:.7rem .9rem;border-top:1px solid var(--line);font-size:.7rem;color:var(--muted);display:flex;flex-wrap:wrap;align-items:center;gap:.4rem 1rem;justify-content:space-between}
+  .mv-fallback a{font-weight:600}
+
   .solutions{margin-top:1rem;border-top:1px solid var(--line)}
   .sol-row{display:grid;grid-template-columns:96px 1fr 230px;gap:1.8rem;padding:2rem 0;border-bottom:1px solid var(--line);align-items:start;transition:background .2s ease}
   .sol-row:hover{background:rgba(255,255,255,.018)}
@@ -336,6 +374,11 @@
     .sol-num{font-size:.9rem}
     .sol-side{grid-column:1}
     .clients-note{margin:0;text-align:left;max-width:none}
+    .integ-note{margin:0;text-align:left;max-width:none}
+    .mv-cta{font-size:0;gap:0}
+    .mv-cta i{font-size:1rem}
+    .mv-toolbar .btn{margin-left:0}
+    .mv-frame iframe{height:70vh}
     .client-hero-media{aspect-ratio:4/3;min-height:300px}
     .client-hero-media img{object-position:66% 50%}
     .client-hero-media::before{background:linear-gradient(180deg,rgba(4,9,18,.18) 0%,rgba(4,9,18,.5) 46%,rgba(4,9,18,.93) 100%)}
@@ -557,6 +600,7 @@
         <li><a href="#en-accion">En acción</a></li>
         <li><a href="#arquitectura">Arquitectura</a></li>
         <li><a href="#clientes">Clientes</a></li>
+        <li><a href="#manual">Manual</a></li>
         <li><a href="#servicios">Servicios</a></li>
         <li><a href="#faq">FAQ</a></li>
       </ul>
@@ -595,6 +639,20 @@
         </ol>
         <div class="sys-foot"><span><b>WIN TR</b></span><span><b>TOKEN USB</b></span><span><b>SQL local</b></span><span><b>VPN</b></span></div>
       </div>
+    </div>
+  </section>
+
+  <section class="integ-strip" aria-label="Integraciones">
+    <div class="wrap integ-inner">
+      <p class="integ-label">Integraciones<span>Los avisos llegan donde trabaja</span></p>
+      <ul class="integ-list" aria-label="WhatsApp, Telegram, Discord, email y Jira">
+        <li class="integ-item"><span class="integ-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></span>WhatsApp</li>
+        <li class="integ-item"><span class="integ-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></span>Telegram</li>
+        <li class="integ-item"><span class="integ-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg></span>Discord</li>
+        <li class="integ-item"><span class="integ-ico"><svg class="stroke" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg></span>Email</li>
+        <li class="integ-item"><span class="integ-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.571 11.513H0a5.218 5.218 0 0 0 5.232 5.215h2.13v2.057A5.215 5.215 0 0 0 12.575 24V12.518a1.005 1.005 0 0 0-1.005-1.005zm5.723-5.756H5.736a5.215 5.215 0 0 0 5.215 5.214h2.129v2.058a5.218 5.218 0 0 0 5.215 5.214V6.758a1.001 1.001 0 0 0-1.001-1.001zM23.013 0H11.455a5.215 5.215 0 0 0 5.215 5.215h2.129v2.057A5.215 5.215 0 0 0 24 12.483V1.005A1.001 1.001 0 0 0 23.013 0Z"/></svg></span>Jira</li>
+      </ul>
+      <p class="integ-note">Alertas, avisos y reportes conectados con sus canales y su mesa de tickets.</p>
     </div>
   </section>
 
@@ -1227,6 +1285,7 @@
               <li><strong>Pérdida de concentrador:</strong> alarma tras <strong>30 s</strong>; mail con las últimas lecturas y otro al restaurarse la comunicación.</li>
               <li><strong>Histéresis</strong> independiente 01-12 y 13-14; <strong>REPT ALARM MIN</strong> para repetir una alarma vigente.</li>
               <li><strong>Reportes automáticos cada 4 h por defecto</strong> (configurable), en papel y BMP; QR con fecha y hora; exportación a Excel, PDF o XMF.</li>
+              <li><strong>Integraciones:</strong> avisos y reportes conectados con WhatsApp, Telegram, Discord, email y Jira.</li>
             </ul>
           </article>
         </div>
@@ -1365,6 +1424,42 @@
     </div>
   </section>
 
+  <section class="section section--alt" id="manual" aria-labelledby="man-title">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">Documentación</p>
+        <h2 id="man-title">Manual del usuario, <span class="grad">a mano</span>.</h2>
+        <p>El Manual del Usuario MOD1TEC completo, para consultar instalación, operación, alarmas y reportes. Despleguelo acá mismo o ábralo en una pestaña nueva.</p>
+      </div>
+
+      <details class="manual-viewer reveal">
+        <summary>
+          <span class="mv-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5v-15Z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20"/><path d="M8.5 7.5h8M8.5 11h5.5"/></svg></span>
+          <span class="mv-text">
+            <strong>Manual del Usuario MOD1TEC</strong>
+            <small>PDF · 18 páginas · 2,0 MB</small>
+          </span>
+          <span class="mv-cta">Ver manual <i aria-hidden="true">+</i></span>
+        </summary>
+        <div class="mv-body">
+          <div class="mv-toolbar">
+            <span class="tag">Manual oficial de Inglop</span>
+            <a class="btn btn-ghost btn-sm" href="assets/inglop/manual/MOD1TEC-manual-del-usuario.pdf" target="_blank" rel="noopener">Abrir en pestaña nueva ↗</a>
+            <a class="btn btn-primary btn-sm" href="assets/inglop/manual/MOD1TEC-manual-del-usuario.pdf" download>Descargar PDF</a>
+          </div>
+          <div class="mv-frame">
+            <iframe src="assets/inglop/manual/MOD1TEC-manual-del-usuario.pdf#view=FitH" title="Manual del Usuario MOD1TEC (PDF)" loading="lazy"></iframe>
+            <div class="mv-fallback">
+              <span>¿No se ve el visor en su navegador?</span>
+              <a href="assets/inglop/manual/MOD1TEC-manual-del-usuario.pdf" target="_blank" rel="noopener">Abrir el manual en PDF →</a>
+            </div>
+          </div>
+        </div>
+      </details>
+      <p class="micro" style="margin-top:.9rem">Sistema de monitoreo de temperatura MOD1TEC · Manual del Usuario.</p>
+    </div>
+  </section>
+
   <section class="section" id="faq" aria-labelledby="faq-title">
     <div class="wrap">
       <div class="section-head reveal">
@@ -1424,6 +1519,10 @@
         <details>
           <summary>¿Se puede cambiar una sonda sin detener el monitoreo?</summary>
           <p>Sí. El reemplazo es <strong>en caliente</strong>: se desconecta la sonda del alargue con el sistema funcionando y se conecta la nueva. El concentrador se resetea automáticamente y luego se normaliza. El cable de sonda es de hasta 1 m y los alargues son blindados de 3 hilos (0,3 mm²) con conector estéreo de 3,5 mm.</p>
+        </details>
+        <details>
+          <summary>¿Por qué canales se reciben los avisos?</summary>
+          <p>Además del <strong>mail</strong> del panel, MOD1TEC se integra con <strong>WhatsApp, Telegram, Discord y Jira</strong>, para que las alertas y los reportes lleguen a los canales que usa el equipo y se conviertan en tickets cuando corresponde.</p>
         </details>
       </div>
     </div>
@@ -1524,6 +1623,7 @@
         <li><a href="#en-accion">En acción</a></li>
         <li><a href="#arquitectura">Arquitectura</a></li>
         <li><a href="#clientes">Clientes</a></li>
+        <li><a href="#manual">Manual</a></li>
         <li><a href="#servicios">Servicios</a></li>
         <li><a href="#faq">FAQ</a></li>
       </ul>

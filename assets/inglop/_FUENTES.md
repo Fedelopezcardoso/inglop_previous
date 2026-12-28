@@ -22,4 +22,15 @@ Descargadas de http://inglop.com.ar/ el 2026-12-28. Se conservan los nombres ori
 
 | Archivo | Descripción | Formato / tamaño | Origen |
 |---|---|---|---|
-| `clientes/clientes-banda.jpg` | Banda editorial de la sección Clientes: sensor de temperatura montado en pared de laboratorio. Ilustrativa, no representa una instalación real. | JPEG. 1536×801 px | Generada con IA (Pollinations / Sana) el 2026-12-28; recortada y ajustada para el sitio. Se muestra con la leyenda "Imagen ilustrativa · Generada con IA". |
+| `clientes/clientes-banda.jpg` | Banda editorial de la sección Clientes: sensor de temperatura montado en pared de laboratorio. Ilustrativa, no representa una instalación real. | JPEG. 1536×801 px | Generada con IA (Pollinations / Sana) el 2026-12-28; recortada y ajustada para el sitio. Se muestra con la leyenda "Imagen generada con IA". |
+
+
+## Documentación
+
+| Archivo | Descripción | Formato / tamaño | Origen |
+|---|---|---|---|
+| `manual/MOD1TEC-manual-del-usuario.pdf` | Manual del Usuario MOD1TEC (18 páginas, 2,0 MB). Sistema de monitoreo de temperatura. Se muestra en el visor desplegable de la sección Manual. | PDF. 18 páginas, 2.077.110 bytes | `http://inglop.com.ar/paginas_web/PDF%20MANUAL%20MODITEC.pdf` (descargado 2026-12-28) |
+
+## Iconos de integraciones
+
+Los iconos de WhatsApp, Telegram, Discord y Jira son SVG de [Simple Icons](https://simpleicons.org) (CC0 1.0), inlineados en `index.html`; el de email es un sobre SVG propio.
