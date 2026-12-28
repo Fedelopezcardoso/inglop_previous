@@ -33,4 +33,4 @@ Descargadas de http://inglop.com.ar/ el 2026-12-28. Se conservan los nombres ori
 
 ## Iconos de integraciones
 
-Los iconos de WhatsApp, Telegram, Discord y Jira son SVG de [Simple Icons](https://simpleicons.org) (CC0 1.0), inlineados en `index.html`; el de email es un sobre SVG propio.
+Los iconos de WhatsApp, Telegram, Discord, Slack, Microsoft Teams y Jira son SVG de [Simple Icons](https://simpleicons.org) (CC0 1.0), inlineados en `index.html`; el de email es un sobre SVG propio.
